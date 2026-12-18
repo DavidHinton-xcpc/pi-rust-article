@@ -16,16 +16,16 @@
   <!-- main repo -->
   <rect class="box main" x="20" y="148" width="210" height="64" rx="12"/>
   <text class="lbl" x="38" y="174">bigfish1913/pi-rust</text>
-  <text class="sub" x="38" y="194">运行时本体 · 11 crate · 426★</text>
+  <text class="sub" x="38" y="194">运行时本体 · 11 crate · 1.3.0 · 426★</text>
 
   <!-- official repos -->
   <rect class="box" x="370" y="18" width="250" height="46" rx="10"/>
   <text class="lbl" x="386" y="39">pi-rust/rpi-extension</text>
-  <text class="sub" x="386" y="55">官方扩展源码 + 当前扩展目录</text>
+  <text class="sub" x="386" y="55">官方扩展源码 + 当前扩展目录（catalog）</text>
 
   <rect class="box" x="370" y="84" width="250" height="46" rx="10"/>
   <text class="lbl" x="386" y="105">pi-rust/rpi-package</text>
-  <text class="sub" x="386" y="121">Agent 集合包（技能 + 指令 + 工具）</text>
+  <text class="sub" x="386" y="121">Agent 集合包（每包一个独立 Agent）</text>
 
   <rect class="box" x="370" y="150" width="250" height="46" rx="10"/>
   <text class="lbl" x="386" y="171">pi-rust/rpi-work（WorkrPi）</text>
@@ -33,7 +33,7 @@
 
   <rect class="box" x="370" y="216" width="250" height="46" rx="10"/>
   <text class="lbl" x="386" y="237">pi-rust/rpi-skills</text>
-  <text class="sub" x="386" y="253">技能仓 · 按 rpi / rust / writing 分域</text>
+  <text class="sub" x="386" y="253">技能仓 · 按用途分域发布 Skills</text>
 
   <rect class="box" x="370" y="282" width="250" height="46" rx="10"/>
   <text class="lbl" x="386" y="303">pi-rust/rpi-plugins</text>
