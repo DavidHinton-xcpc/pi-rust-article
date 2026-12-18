@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="system-ui, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
+    .core { fill:#eff6ff; stroke:#3b82f6; stroke-width:2.5; }
+    .lbl { font-size:14.5px; fill:#1e293b; }
+    .sub { font-size:11px; fill:#64748b; }
+    .link { stroke:#666; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+    .tag { font-size:11.5px; fill:#b45309; font-weight:600; }
+  </style>
+
+  <!-- cli bar -->
+  <rect class="box" x="20" y="16" width="710" height="46" rx="10"/>
+  <text class="lbl" x="36" y="37">rpi-cli</text>
+  <text class="sub" x="36" y="53">装配命令行，直接依赖其余 9 个 crate（telemetry / ai / runtime / agent / tools / harness / tui / plugin-sdk / extensions）</text>
+
+  <!-- row 2 satellites -->
+  <rect class="box" x="140" y="118" width="150" height="46" rx="8"/>
+  <text class="lbl" x="154" y="139">rpi-runtime</text>
+  <text class="sub" x="154" y="155">模型目录 · 凭证 · 执行绑定</text>
+
+  <rect class="box" x="300" y="118" width="200" height="46" rx="8"/>
+  <text class="lbl" x="314" y="139">rpi-extensions</text>
+  <text class="sub" x="314" y="155">插件宿主（依赖 ai / agent / plugin-sdk）</text>
+
+  <rect class="box" x="525" y="118" width="195" height="46" rx="8"/>
+  <text class="lbl" x="539" y="139">rpi-tui</text>
+  <text class="sub" x="539" y="155">终端 UI 原语（无 rpi 依赖）</text>
+
+  <!-- row 3 main chain -->
+  <rect class="box core" x="20" y="215" width="110" height="48" rx="8"/>
+  <text class="lbl" x="32" y="236">rpi-telemetry</text>
+  <text class="sub" x="32" y="252">span / 事件契约</text>
+
+  <rect class="box core" x="152" y="215" width="88" height="48" rx="8"/>
+  <text class="lbl" x="164" y="236">rpi-ai</text>
+  <text class="sub" x="164" y="252">模型适配</text>
+
+  <rect class="box core" x="262" y="215" width="96" height="48" rx="8"/>
+  <text class="lbl" x="274" y="236">rpi-agent</text>
+  <text class="sub" x="274" y="252">agent 循环</text>
+
+  <rect class="box core" x="380" y="215" width="90" height="48" rx="8"/>
+  <text class="lbl" x="392" y="236">rpi-tools</text>
+  <text class="sub" x="392" y="252">内置工具</text>
+
+  <rect class="box core" x="525" y="215" width="195" height="48" rx="8"/>
+  <text class="lbl" x="537" y="236">rpi-harness</text>
+  <text class="sub" x="537" y="252">会话树 · JSONL 恢复</text>
+
+  <!-- main chain arrows -->
+  <path class="link" d="M130,239 L150,239"/>
+  <path class="link" d="M240,239 L260,239"/>
+  <path class="link" d="M358,239 L378,239"/>
+  <path class="link" d="M470,239 L523,239"/>
+
+  <!-- ai -> runtime -->
+  <path class="link" d="M196,213 L196,166"/>
+
+  <!-- agent -> extensions -->
+  <path class="link" d="M320,213 L320,166"/>
+
+  <!-- runtime / extensions / tui -> cli -->
+  <path class="link" d="M215,118 L215,64"/>
+  <path class="link" d="M400,118 L400,64"/>
+  <path class="link" d="M622,118 L622,64"/>
+
+  <!-- harness -> cli around right margin -->
+  <path class="link" d="M715,239 C755,239 762,230 762,120 L762,44 C762,36 745,38 732,38"/>
+
+  <!-- row 4 leaf crates -->
+  <rect class="box" x="360" y="330" width="160" height="46" rx="8"/>
+  <text class="lbl" x="374" y="351">rpi-plugin-sdk</text>
+  <text class="sub" x="374" y="367">稳定 ABI 契约（ai 可选）</text>
+
+  <rect class="box" x="555" y="330" width="165" height="46" rx="8"/>
+  <text class="lbl" x="569" y="351">rpi-durable</text>
+  <text class="sub" x="569" y="367">检查点校验</text>
+
+  <!-- plugin-sdk -> tools -->
+  <path class="link" d="M405,330 L405,265"/>
+  <!-- plugin-sdk -> extensions left of tools/harness gap is blocked; route right of tools box? use left margin free space -->
+  <path class="link" d="M480,330 L480,166"/>
+  <!-- durable -> harness -->
+  <path class="link" d="M622,330 L622,265"/>
+
+  <text class="tag" x="20" y="392">箭头从被依赖方指向使用方。浅蓝是主链，其余是外围包。</text>
+</svg>

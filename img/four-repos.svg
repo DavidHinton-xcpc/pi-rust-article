@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="system-ui, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
+    .main { fill:#eff6ff; stroke:#3b82f6; stroke-width:2.5; }
+    .lbl { font-size:14px; fill:#1e293b; }
+    .sub { font-size:11px; fill:#64748b; }
+    .link { stroke:#666; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+    .tag { font-size:11px; fill:#b45309; font-weight:600; }
+  </style>
+
+  <!-- main repo -->
+  <rect class="box main" x="20" y="148" width="210" height="64" rx="12"/>
+  <text class="lbl" x="38" y="174">bigfish1913/pi-rust</text>
+  <text class="sub" x="38" y="194">运行时本体 · 11 crate · 426★</text>
+
+  <!-- official repos -->
+  <rect class="box" x="370" y="18" width="250" height="46" rx="10"/>
+  <text class="lbl" x="386" y="39">pi-rust/rpi-extension</text>
+  <text class="sub" x="386" y="55">官方扩展源码 + 当前扩展目录</text>
+
+  <rect class="box" x="370" y="84" width="250" height="46" rx="10"/>
+  <text class="lbl" x="386" y="105">pi-rust/rpi-package</text>
+  <text class="sub" x="386" y="121">Agent 集合包（技能 + 指令 + 工具）</text>
+
+  <rect class="box" x="370" y="150" width="250" height="46" rx="10"/>
+  <text class="lbl" x="386" y="171">pi-rust/rpi-work（WorkrPi）</text>
+  <text class="sub" x="386" y="187">桌面 GUI · Rust + GPUI · 手机端</text>
+
+  <rect class="box" x="370" y="216" width="250" height="46" rx="10"/>
+  <text class="lbl" x="386" y="237">pi-rust/rpi-skills</text>
+  <text class="sub" x="386" y="253">技能仓 · 按 rpi / rust / writing 分域</text>
+
+  <rect class="box" x="370" y="282" width="250" height="46" rx="10"/>
+  <text class="lbl" x="386" y="303">pi-rust/rpi-plugins</text>
+  <text class="sub" x="386" y="319">WorkrPi 桌面插件源码</text>
+
+  <!-- arrows -->
+  <path class="link" d="M230,164 C300,164 310,41 370,41"/>
+  <path class="link" d="M230,172 C300,172 310,107 370,107"/>
+  <path class="link" d="M230,180 C300,180 310,173 370,173"/>
+  <path class="link" d="M230,188 C300,188 310,239 370,239"/>
+  <path class="link" d="M230,196 C300,196 310,305 370,305"/>
+
+  <text class="tag" x="20" y="372">官方仓分工（不是一个 Cargo workspace），主仓提供核心。</text>
+  <text class="tag" x="20" y="392">社区扩展和个人仓库不在这张图里，见正文表格。</text>
+</svg>

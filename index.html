@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>rpi，Pi 的 Rust 重写版</title>
+<style>
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+         font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.9; color: #1a1a1a; }
+  h1 { font-size: 1.45rem; border-bottom: 2px solid #333; padding-bottom: .4rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.2rem; border-left: 4px solid #333;
+       padding-left: .6rem; }
+  h3 { font-size: 1.02rem; margin: 1.6rem 0 .4rem; color: #444; }
+  .lede { color: #444; }
+  .src { border-bottom: 1px dashed #666; cursor: pointer; }
+  .src:hover { background: #fff3c4; }
+  .ref { color: #2563eb; font-weight: 600; font-size: .75em; cursor: pointer; }
+  .ref:hover { text-decoration: underline; }
+  table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
+  th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f5f5f5; }
+  code { background: #f0f0f0; padding: .05rem .3rem; border-radius: 3px;
+         font-family: ui-monospace, monospace; font-size: .88em; }
+  .meta { color: #666; font-size: .85rem; }
+  img { max-width: 100%; border-radius: 6px; border: 1px solid #ddd; display: block; margin: .6rem 0; }
+  .cap { color: #777; font-size: .8rem; margin: -.3rem 0 1rem; }
+  ol.foot { font-size: .82rem; color: #444; }
+  ol.foot li { margin-bottom: .35rem; }
+  ol.foot a { color: #2563eb; }
+  #srcpop { display: none; position: fixed; z-index: 99; max-width: 26rem;
+    background: #fff; border: 1px solid #999; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: .8rem 1rem;
+    font-size: .88rem; line-height: 1.6; }
+  #srcpop .pop-close { float: right; cursor: pointer; color: #888; margin-left: .5rem; }
+  #srcpop .pop-title { font-weight: 600; color: #333; margin-bottom: .3rem; }
+  #srcpop .pop-quote { border-left: 3px solid #93c5fd; padding: .4rem .6rem;
+    color: #444; margin: .4rem 0; background: #f8fafc; white-space: pre-wrap; }
+  #srcpop .pop-link a { word-break: break-all; color: #2563eb; }
+</style>
+</head>
+<body>
+
+<h1>rpi，Pi 的 Rust 重写版</h1>
+<p class="lede meta">r/rPiAgent 首帖。点虚线句子看原文出处，点蓝色编号也看原文出处。</p>
+
+<p class="lede">
+先说清楚 rpi 是个什么东西。它是一个 AI 编程助手，跑在你自己电脑上，你在终端里跟它说话，它来动你的项目。<span class="ref">[1]</span>
+和别的同类比，它最不一样的地方在干活的方式。别人交付的是一个命令行工具，rpi 先是一套 Rust 写的库，然后才在库上面搭了一个命令行程序。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md"
+ data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span>
+所以它有两种用法。一是你直接在终端里敲 <code>rpi</code>，把它当现成的助手用。二是你把它当一个零件，装进自己写的程序里，在自己的进程里跑一个 agent。
+</p>
+
+<p class="lede">
+它也不止终端一种长相。浏览器里打开是 rpi-web 工作区，桌面上有 WorkrPi，手机上也能连回你电脑上的那一份会话。换的是外壳，干活的内核始终是同一个，项目文件、命令和模型调用都在你自己的机器上。
+</p>
+
+<p class="lede">
+名字里的 Pi，是 Mario Zechner 用 TypeScript 写的一套开源编码助手。pi-rust 最早就是把 Pi 用 Rust 重写一遍，照着原样一行一行来。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md"
+ data-quote="rpi began as a Rust reimplementation of the Pi TypeScript SDK by Mario Zechner. It now includes its own Rust-native plugin ABI and execution infrastructure.">写着写着，它长出了自己的插件系统和执行设施，跟 TypeScript 那套已经没有代码上的关系，只在 README 和 NOTICE 里留着致谢和声明。<span class="ref">[5]</span></span>
+从一次重写，到能自己独立演进，标题里说的就是这件事。
+</p>
+
+<!-- ============ 一、生态 ============ -->
+<h2>一，生态</h2>
+
+<h3>官方六仓，社区若干</h3>
+<table>
+<tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
+<tr><td colspan="3"><b>官方</b></td></tr>
+<tr><td><b>bigfish1913/pi-rust</b>（426★，2026-12-18）</td><td>作者本人</td><td>运行时本体，11 个 crate，单一版本号。rpi 命令、SDK、插件 ABI</td></tr>
+<tr><td><b>pi-rust/rpi-extension</b></td><td>官方</td><td>官方扩展源码仓，当前扩展目录（catalog）也在这里</td></tr>
+<tr><td><b>pi-rust/rpi-package</b></td><td>官方</td><td>Agent 集合包仓，把技能、常驻指令、命令和工具配置打成独立发布的包，如 rpi-help、rpi-devflow</td></tr>
+<tr><td><b>pi-rust/rpi-work</b>（WorkrPi，22★）</td><td>官方</td><td>桌面 GUI（Rust 加 GPUI）和手机端</td></tr>
+<tr><td><b>pi-rust/rpi-skills</b></td><td>官方</td><td>技能仓，按 rpi、rust、writing、blogs 分域发布</td></tr>
+<tr><td><b>pi-rust/rpi-plugins</b></td><td>官方</td><td>WorkrPi 桌面插件仓，如 review-workbench、定时任务</td></tr>
+<tr><td colspan="3"><b>社区（个人仓库，不在官方 org）</b></td></tr>
+<tr><td><b>DavidHinton-xcpc/WebrPi</b></td><td>社区个人</td><td>Android WebView 壳，给 rpi-web 当手机 App</td></tr>
+<tr><td><b>sternelee/rpi-computer-use</b>、<b>rpi-swarm</b>、<b>rpi-webui</b></td><td>社区个人</td><td>桌面操作、并行 worker、独立 Web 工作区</td></tr>
+<tr><td><b>dark-origin/jianjie-rpi-state</b>、<b>jianjie-rpi-notify</b> 等</td><td>社区个人</td><td>状态栏、群机器人通知、模型同步</td></tr>
+<tr><td><b>jixiuf/rpi-mesh</b>、<b>nsfoxer/rpi-opencode-extras</b>、<b>zyxisme/rpi-tavily</b></td><td>社区个人</td><td>多实例协同、opencode 请求头与套餐用量、Tavily 搜索</td></tr>
+<tr><td><b>morler/rpi-anysearch</b>、<b>rpi-ihaveadhd</b>、<b>rpi-ponytail</b></td><td>社区个人</td><td>联网搜索、ADHD 友好输出规则、其他试验性扩展</td></tr>
+<tr><td><b>AleAndForCode/rpi-nix</b>、<b>Yourstandby/RPiForge</b></td><td>社区个人</td><td>Nix 打包。Rust + Tauri 桌面外壳</td></tr>
+</table>
+<img src="img/four-repos.svg" alt="官方仓分工">
+<p class="cap">官方仓分工。主仓提供核心，其余各管一层，社区仓不在这张图里。</p>
+<p>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/20261101-1308-ba-rustxie-de-aibian-cheng-zhu-shou-fang-jin-liu-lan-qi-rpi-webjie-shao-yu-shang-shou/"
+ data-quote="pi-rust 是 Rust 实现的 Agent 项目，提供模型调用、工具执行和会话等能力。rpi 是其中可以直接运行的命令行程序，也是 Web 工作区背后的原生宿主。rpi-package 是扩展与相关组件的仓库">分工一句话，pi-rust 出模型调用、工具执行和会话这些本事，这是 2026-11-01 那篇博客的说法。那时扩展收在 rpi-package，现在扩展目录已迁到 rpi-extension，旧地址还认。<span class="ref">[4]</span></span>
+<span class="src" data-src="https://raw.githubusercontent.com/pi-rust/rpi-package/main/README.md"
+ data-quote="每个 `packages/&lt;name&gt;/` 是一个独立发布的 Agent。启动时，当前目录是工作区。宿主从已安装的包读取 extensions、Skills 和常驻指令，会话按包名、版本和工作目录保存。">rpi-package 现在承担新职责，改成 Agent 集合包仓，每个 <code>packages/&lt;name&gt;/</code> 是一个独立发布的 Agent，宿主从包读取扩展、技能和常驻指令。</span>
+</p>
+<p>社区扩展也不在官方 org 里。官方扩展仓的 README 写得很明白，扩展可以留在自己的 GitHub 仓库。<span class="src" data-src="https://raw.githubusercontent.com/pi-rust/rpi-extension/main/README.md"
+ data-quote="Extensions can stay in your own GitHub repository; catalog submission does not require moving their source into this workspace.">catalog 收录不要求把源码搬进官方 workspace。</span>同一份 README 还写着，社区仓库要先过审核队列，自动通过和官方标记只留给官方仓。<span class="src" data-src="https://raw.githubusercontent.com/pi-rust/rpi-extension/main/README.md"
+ data-quote="Community repositories enter a review queue; automatic approval and the official badge are reserved for the official repositories."><span class="ref">[10]</span></span>所以上表分两截，官方账号下的仓和自己维护的仓分开列。装社区扩展同样一条命令，加 <code>--github</code> 指到对方仓库，例如 <code>rpi install rpi-mesh --github jixiuf/rpi-mesh</code>。</p>
+
+<h3>六个入口，一个核心</h3>
+<p>同一个发动机，六扇门。执行永远在节点上，外面这层壳只管显示和交互。<span class="ref">[1]</span></p>
+
+<p><b>① 终端 TUI，<code>rpi</code></b>（主入口）<br>
+<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md"
+ data-quote="rpi                                   # default TUI
+rpi --console                         # simple line-by-line chat
+rpi -p &quot;summarize the README&quot;         # one-shot
+rpi --mode json -p &quot;list the crates&quot;  # machine-readable event stream">交互界面、一次性问答、给程序读的 JSON 事件流，都在同一个命令里。官方建议再装一个 <code>rpi install rpi-tui</code> 扩展，自带的那套 TUI 已经停更，往后会删掉。<span class="ref">[5]</span></span></p>
+<img src="img/rpi-interactive.png" alt="rpi 交互 TUI">
+<p class="cap">rpi 交互 TUI。复用仓库 README，<code>docs/images/rpi-interactive.png</code>。</p>
+
+<p><b>② 桌面 GUI，WorkrPi</b><br>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/workrpi-desktop-intro/"
+ data-quote="桌面界面用的是 GPUI，出自 Zed 编辑器团队。左边的项目树、中间的对话、右边的 Git 差异，都由这套框架在一个原生窗口里绘制。macOS、Windows 和 Linux 都能用。">桌面界面用 GPUI（Zed 编辑器团队的框架）画出项目树、对话和 Git 差异，macOS、Windows、Linux 都能跑。<span class="ref">[6]</span></span>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/workrpi-desktop-intro/"
+ data-quote="WorkrPi 通过 ACP（Agent Client Protocol）接入 Claude、Codex、OpenCode 和 Pi。能选哪些，取决于运行项目的那台电脑上有哪些 Agent 可用。">它还能经 ACP 协议换后端，Claude、Codex、OpenCode、Pi 都行，取决于你机器上装了什么。<span class="ref">[6]</span></span>
+<span class="src" style="color:#b45309" data-src="https://blog.bigfisharc.cn/blog/workrpi-desktop-intro/" data-quote="这用到了 WorkrPi 的跨网漫游。出门前先把 Android 手机和电脑绑好，家里的电脑保持在线，开着协同服务。手机从「最近连接」连回去，打开原来的项目，就能接着聊。">Android 手机和平板还能跨网漫游，连回家里那台电脑接着干活。<span class="ref">[6]</span>漫游在 v0.1.58 的博客里验证过，rpi-work 最新已经到 v0.1.67。</span></p>
+<img src="img/phone-517715a7d3.png" alt="手机跨网漫游">
+<p class="cap">手机经「工作协同」漫游连回电脑。复用博客[6]。</p>
+<img src="img/rpi-work-desktop.png" alt="WorkrPi 桌面">
+<p class="cap">WorkrPi 桌面，对话和 Git 差异并排。复用仓库 README，<code>docs/images/rpi-work-desktop.png</code>。</p>
+
+<p><b>③ 浏览器，<code>rpi-web</code></b><br>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/20261101-1308-ba-rustxie-de-aibian-cheng-zhu-shou-fang-jin-liu-lan-qi-rpi-webjie-shao-yu-shang-shou/"
+ data-quote="它给原生 rpi 编程助手提供了一个浏览器工作区：打开项目，选择会话，看模型回复，也看它调用了哪些工具、读了什么文件、执行了什么命令。">一个浏览器工作区。按项目管会话，看回复、工具卡片、文件和 Diff。<span class="ref">[4]</span></span>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/20261101-1308-ba-rustxie-de-aibian-cheng-zhu-shou-fang-jin-liu-lan-qi-rpi-webjie-shao-yu-shang-shou/"
+ data-quote="打开网页以后，真正读写文件、执行命令和调用模型的，仍然是服务端的 rpi。浏览器负责显示与交互。">真正读写文件、执行命令、调用模型的是服务端的 rpi，浏览器只负责显示和交互。<span class="ref">[4]</span></span></p>
+<img src="img/rpi-web.png" alt="rpi-web 浏览器工作区">
+<p class="cap">rpi-web 浏览器工作区。复用仓库 README，<code>docs/images/rpi-web.png</code>。</p>
+<img src="img/shells.svg" alt="六扇门，一个后台">
+<p class="cap">同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。</p>
+
+<p><b>④ 远程模式，server / client</b><br>
+<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md"
+ data-quote="rpi --server                        # headless agent over TCP, prints an auth token
+rpi --connect host:port --token T   # TUI client with zero local agent resources">服务端无头跑 agent，启动时打印一个 token，客户端本地什么都不带。机器在机房，键盘在你手上。<span class="ref">[5]</span></span></p>
+
+<p><b>⑤ MCP 服务器，反向调用</b><br>
+<span class="src" data-src="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/"
+ data-quote="rpi-mcp-server 做的就是这件事。它把 rpi 发布成一个 MCP 服务器：客户端说 MCP，桥把它翻译成 rpi 的原生 RPC，子进程去跑 agent，工具仍然在本机工作区里执行。">rpi 也能反过来当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调你本机的 agent。<span class="ref">[7]</span></span>
+<span class="src" style="color:#b45309" data-src="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/"
+ data-quote="截至 2026-11-22，这个包已经合入仓库，但还没有 tag 和 GitHub Release；catalog 里写着 0.1.0，对应的发布资产还不可用。">博客发出来的时候（2026-11-22）它还只有源码，没有 Release。现在发布了，v0.1.11，2026-12-13 上线，<code>rpi install rpi-mcp-server --github pi-rust/rpi-extension</code> 已经能装。</span></p>
+<img src="img/mcp-call.png" alt="MCP 调用">
+<p class="cap">MCP 模式，别的 Agent 调到你本机的 agent。复用博客[7]。</p>
+
+<p><b>⑥ 嵌入 SDK，library-first 的落点</b><br>
+<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md"
+ data-quote="The agent loop is a library. rpi-agent + rpi-ai is enough to run an agent inside your own process, with your own event handling and output — no shelling out to a tool and scraping stdout.">这一条最特别。agent 的循环本身就是个库，引 <code>rpi-agent</code> 加 <code>rpi-ai</code> 两个 crate，就能在你自己进程里跑 agent，事件怎么处理、结果怎么输出都归你，不用去开子进程再解析它的标准输出。<span class="ref">[5]</span></span></p>
+<img src="img/rpi-sdk-demo.gif" alt="SDK 用法 demo">
+<p class="cap">examples/minimal 同款 SDK demo。faux provider，离线，无 API key。复用仓库 README，<code>docs/images/rpi-sdk-demo.gif</code>。</p>
+
+<h3>插件体系，换版本不断链</h3>
+<p>插件就是别人写好的功能模块，比如一套 Excel 工具、一个网页搜索工具，一条命令装进 rpi。它和 rpi 之间靠一份固定的接口对接，这份接口在官方文档里叫 ABI。你可以把它想成插头和插座，两边每一格都事先约好，rpi 升级、编译器换版本，插头形状不变，插件就不用跟着改。<span class="ref">[5]</span></p>
+<p><code>rpi install rpi-todo</code>，一条命令装插件。宿主按顺序加载项目里的 <code>.rpi/extensions</code>、全局的 <code>~/.rpi/agent/extensions</code>、再加 <code>--extensions-dir</code> 指定的目录。插件能挂的不只是工具，还有模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。</p>
+
+<!-- ============ 二、逻辑 ============ -->
+<h2>二，逻辑</h2>
+
+<h3>一条链，走到底</h3>
+<p>整个项目拆成 11 个 crate（Rust 的包）。主链是 <code>rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness</code>，依赖只能顺着箭头走，评审时强制把关。<code>rpi-runtime</code> 挂在 <code>rpi-ai</code> 下面，<code>rpi-durable</code> 和 <code>rpi-tui</code> 不依赖任何 rpi 自己的包，<code>rpi-extensions</code> 和 <code>rpi-cli</code> 在最上面做装配。11 个包共用一个版本号。<span class="ref">[5]</span></p>
+<img src="img/crates.svg" alt="crate 分层与依赖方向">
+<p class="cap">crate 分层与依赖方向。主链单向往右，外围包各挂各的。</p>
+
+<h3>崩溃之后，从检查点继续</h3>
+<p>会话存成一棵树，写进 JSONL 文件，每跑完一帧就记一次进度。进程中途崩了，下次从已经提交的那一帧接着跑，不用整轮重来。要说清楚一点，它不保证外部操作只生效一次，跑过的命令、改过的文件不会自动回滚，所以工具本身要能扛住重复执行。这是留检查点，不是记性。<span class="ref">[5]</span></p>
+
+<h3>插件接口，怎么扛住升级</h3>
+<p>上面说了插头标准是什么，这里说它为什么稳。插件是单独编译出来的动态库（<code>#[repr(C)]</code> 的 cdylib），接口是手写的 C ABI，出了 panic 也拦在库里面，还带版本号协商。编译器升大版本、rpi 换 crate 版本，插件照样能加载。<span class="ref">[5]</span></p>
+
+<h3>离线测试，不靠运气</h3>
+<p><code>faux</code> provider 是一个假模型，不联网，按事先写好的剧本吐回复。它和真实模型走同一套接口，是一等公民，测会话恢复、工具循环这些 agent 自己的逻辑时不会真花钱，也不会因为网络抖动误报。真实的 HTTP provider 藏在 feature flag 后面，测试套件没开就不会偷偷联网。<span class="ref">[5]</span></p>
+
+<h3>性能，只看运行时开销</h3>
+<table>
+<tr><th>指标</th><th>rpi</th><th>Pi TS（对照）</th></tr>
+<tr><td>启动（--version 中位）</td><td><b>11.1 ms</b></td><td>151.2 ms</td></tr>
+<tr><td>安装体积</td><td><b>14.35 MiB</b></td><td>384.9 MiB + Node 91.2 MiB</td></tr>
+<tr><td>就绪常驻内存</td><td><b>12.0 MiB</b></td><td>91.5 MiB</td></tr>
+<tr><td>闲置会话驻留</td><td><b>1.1–1.7 MB</b></td><td>—</td></tr>
+</table>
+<p class="meta">这张表混了两个来源。启动、体积、闲置驻留来自博客[3]，rpi 0.21.1，2026-11-08 自测。内存来自官方基准[8]，rpi 0.3.6。版本不同，只看量级。</p>
+<p class="meta">同一台机器还跑了另外 4 个 agent 作对照，claude 17.2 ms / 231 MB，codex 33.8 ms / 284 MiB，opencode 867 ms / 172 MiB，再加上 Pi 151.2 ms。最慢和最快差 78 倍，差的是构造，不是调优。</p>
+<p class="meta">官方基准[8]量到的是，冷启动 rpi 17.7 ms 对 Pi 189.5 ms，就绪内存 12.0 MiB 对 91.5 MiB，安装体积 21.8 MiB。跟博客[3]的 11.1 ms、14.35 MiB 不是一个数，版本和测法都不同，别混着比。</p>
+<p class="meta">比的是运行时开销。模型能力不在比较范围。</p>
+
+<h3>并发，Host 把运行时摊薄</h3>
+<p>1000 个 Mini Agent 同时等模型回复，各开一个进程要占 3.89 GiB。换成 4 个 Host 加 1 个 Python 批量客户端的共享组，只占 410.43 MiB，省了 89.7%。<span class="ref">[2]</span></p>
+<p class="meta">条件是 Mini 模式，每条任务独立会话、独立连接。独立组的 1000 个进程要建 1000 套 Tokio 运行时，共享组 4 个 Host 各建一套，差距就来自这里。</p>
+<p class="meta">README 官方基准，v1.2.1，1000 个闲置 agent 的 Host 模式只要 58.3 到 60.8 MiB。<span class="ref">[9]</span></p>
+<img src="img/memory-comparison-device.png" alt="1000 agent 内存对比">
+<p class="cap">1000 个 Agent 并发，独立进程对共享组。复用博客[2]。</p>
+
+<h2>上手</h2>
+<p><code>curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh</code>，或者 <code>cargo install rpi-cli</code>。Homebrew、Scoop、npm 和 Windows 脚本都有。<span class="ref">[3]</span></p>
+<p>模型和网关配在 <code>~/.rpi/agent/models.json</code>，Windows 是 <code>%USERPROFILE%\.rpi\agent\models.json</code>，用 <code>--model &lt;provider&gt;/&lt;model&gt;</code> 选供应商。<span class="ref">[5]</span></p>
+<p class="meta">安全边界也交代一句。Web 工作区不是多租户沙箱。MCP 桥默认只绑本机，非 loopback 绑定必须带 token。没有 TLS，没有 OAuth。<span class="ref">[4][7]</span></p>
+
+<p class="lede">代码在仓库。想讨论，直接开帖。</p>
+
+<h2>来源清单</h2>
+<ol class="foot">
+<li><b>rpi 能做什么？从帮你改一张 Excel 开始</b>（2026-11-23）<br>https://blog.bigfisharc.cn/blog/20261122-1600-rang-rpi-agentbang-ni-bian-ji-excel-rpi-officede-ben-di-qiao-shi-zen-me-gong-zuo-de/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/20261122-1600-rang-rpi-agentbang-ni-bian-ji-excel-rpi-officede-ben-di-qiao-shi-zen-me-gong-zuo-de/" data-quote="rpi 是一个跑在本机的 AI 编程助手">[1]</span></li>
+<li><b>1000 个 Agent 并发，rpi 只用了 410.43 MiB 内存</b>（2026-11-28）<br>https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/" data-quote="pi-rust 是用 Rust 实现的 Pi 编码助手">[2]</span></li>
+<li><b>11 毫秒启动、14 MiB 安装包</b>（2026-11-08）<br>https://blog.bigfisharc.cn/blog/rpi-small-agent-20261108/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/rpi-small-agent-20261108/" data-quote="11 毫秒启动、14 MiB 安装包">[3]</span></li>
+<li><b>把 Rust 写的 AI 编程助手放进浏览器</b>（2026-11-01）<br>https://blog.bigfisharc.cn/blog/20261101-1308-ba-rustxie-de-aibian-cheng-zhu-shou-fang-jin-liu-lan-qi-rpi-webjie-shao-yu-shang-shou/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/20261101-1308-ba-rustxie-de-aibian-cheng-zhu-shou-fang-jin-liu-lan-qi-rpi-webjie-shao-yu-shang-shou/" data-quote="pi-rust 是 Rust 实现的 Agent 项目">[4]</span></li>
+<li><b>README</b><br>https://github.com/bigfish1913/pi-rust — <span class="ref" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust">[5]</span></li>
+<li><b>Rust 版本的 rpi 桌面端来了</b>（2026-12-13）<br>https://blog.bigfisharc.cn/blog/workrpi-desktop-intro/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/workrpi-desktop-intro/" data-quote="WorkrPi 通过 ACP（Agent Client Protocol）接入 Claude、Codex、OpenCode 和 Pi">[6]</span></li>
+<li><b>把 rpi 变成 MCP 服务器</b>（2026-11-22）<br>https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/ — <span class="ref" data-src="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/" data-quote="它把 rpi 发布成一个 MCP 服务器：客户端说 MCP，桥把它翻译成 rpi 的原生 RPC，子进程去跑 agent，工具仍然在本机工作区里执行。">[7]</span></li>
+<li><b>官方性能基准方法论（vs Pi）</b><br>https://github.com/bigfish1913/pi-rust/blob/main/docs/performance/benchmark-vs-pi.md — <span class="ref" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md" data-quote="Environment: Windows 11 (build 26200) / x86_64, rustc 1.97.1 `--release`, Node v25.9.0.">[8]</span></li>
+<li><b>Host 内存官方基准</b><br>https://github.com/bigfish1913/pi-rust/blob/main/docs/performance/host-memory.md — <span class="ref" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md" data-quote="In each run, `rpi host status` reported **1,000 registered, 1,000 resident and 1,000 owners**. Each agent had its own empty JSONL session. All shared one workspace. No extensions, tools or model requests were involved.">[9]</span></li>
+<li><b>rpi-extension README（官方扩展仓与收录规则）</b><br>https://github.com/pi-rust/rpi-extension — <span class="ref" data-src="https://raw.githubusercontent.com/pi-rust/rpi-extension/main/README.md" data-quote="Extensions can stay in your own GitHub repository; catalog submission does not require moving their source into this workspace.">[10]</span></li>
+</ol>
+
+<div id="srcpop">
+  <span class="pop-close">✕</span>
+  <div class="pop-title">来源</div>
+  <div class="pop-quote"></div>
+  <div class="pop-link"></div>
+</div>
+<script>
+(function(){
+  var pop = document.getElementById('srcpop');
+  function show(el, ev){
+    pop.querySelector('.pop-quote').textContent = el.getAttribute('data-quote') || '';
+    var linkEl = pop.querySelector('.pop-link');
+    var src = el.getAttribute('data-src');
+    if (src) { linkEl.innerHTML = '原文：<a href="' + src + '" target="_blank">' + src + '</a>'; linkEl.style.display = ''; }
+    else if (!el.getAttribute('data-quote')) { linkEl.innerHTML = '（该编号的来源已列于文末清单）'; linkEl.style.display = ''; }
+    else { linkEl.style.display = 'none'; }
+    pop.style.display = 'block';
+    pop.style.left = Math.max(8, Math.min(ev.clientX, window.innerWidth - 440)) + 'px';
+    pop.style.top = Math.max(8, Math.min(ev.clientY + 14, window.innerHeight - 220)) + 'px';
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    while (t && t !== document.body){
+      if (t.classList && (t.classList.contains('src') || t.classList.contains('ref'))){ show(t, ev); ev.stopPropagation(); return; }
+      t = t.parentNode;
+    }
+    pop.style.display = 'none';
+  });
+  pop.addEventListener('click', function(ev){ if (ev.target.classList.contains('pop-close')) pop.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
