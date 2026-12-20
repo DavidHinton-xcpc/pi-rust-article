@@ -35,21 +35,21 @@
     color: #444; margin: .4rem 0; background: #f8fafc; white-space: pre-wrap; }
   #srcpop .pop-link a { word-break: break-all; color: #2563eb; }
 </style>
-<title>rpi——受Pi(a coding agent)启发而创建的Rust原生Agent</title>
+<title>rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent</title>
 </head>
 <body>
-<h1>rpi——受Pi(a coding agent)启发而创建的Rust原生Agent</h1>
-<p class="lede meta">大家好，这是bigfish1913/pi-rust项目在reddit上的第一个帖子，也可以说是本项目的里程碑。本篇将全面介绍pi-rust(rpi)的生态及技术实现。如果你对项目不了解，相信这篇推文会对你有所帮助。</p>
-<h2>一，简介</h2>
-<p>rpi是一个rust原生的高性能编程agent。维护者最早就是把 Pi用Rust重写一遍，摸着老前辈过河。随着项目发展，它长出了自己的插件系统和执行设施，实际上，跟 TypeScript 那套已经没有代码上的关系。</p>
-<p>和开源社区的其他agent实现相比，rpi具有3R特性：</p>
-<ul><li>rust。使用了高性能的编程语言开发，甚至桌面端也跟进社区前沿，使用GPUI实现。</li></ul>
-<ul><li>rich。rpi使用应用二进制接口(ABI)实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4、桌面插件 2、Agent Package 2），官方开发和社区贡献都有，dev氛围浓厚（官网实时接口 <code>/api/packages</code>，2026-12-20 查询；仓库 <code>catalog/packages.json</code> 是更严格的官方预编译目录，36 条）。</li></ul>
-<ul><li>reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上面搭了一个命令行程序。所以它有两种用法。一是你直接在终端里敲 <code>rpi</code>，把它当现成的cli agent去用，或者通过扩展rpi-web、原生桌面端workrpi获得gui体验。二是你把它当一个零件，装进自己写的程序里，在自己的进程里跑一个agent。当然，rpi生态下也有现成的mcp,a2a插件，便利用户在自己的工作流中使用rpi。</li></ul>
-<h2>二，生态</h2>
+<h1>rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent</h1>
+<p class="lede meta">大家好，这是 bigfish1913/pi-rust 项目在 Reddit 上的第一个帖子，也可以说是本项目的里程碑。本篇将全面介绍 pi-rust（rpi）的生态及技术实现。如果你对项目不了解，相信这篇帖子会对你有所帮助。</p>
+<h2>一、简介</h2>
+<p>rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 用 Rust 重写了一遍，摸着老前辈过河。随着项目发展，它长出了自己的插件系统和执行设施。实际上，它跟 TypeScript 那套已经没有代码上的关系。</p>
+<p>和开源社区的其他 agent 实现相比，rpi 具有 3R 特性：</p>
+<ul><li>Rust：使用高性能编程语言开发，甚至桌面端也跟进社区前沿，采用 GPUI 实现。</li></ul>
+<ul><li>Rich：rpi 使用应用二进制接口（ABI）实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4 个、桌面插件 2 个、Agent Package 2 个），官方开发和社区贡献都有，开发氛围浓厚（官网实时接口 <code>/api/packages</code>，2026-12-20 查询；仓库 <code>catalog/packages.json</code> 是更严格的官方预编译目录，36 条）。</li></ul>
+<ul><li>Reusable：rpi 先是一套用 Rust 写的库（library-first），然后才在库上面搭了一个命令行程序。所以它有两种用法：一是你直接在终端里敲 <code>rpi</code>，把它当现成的 CLI agent 来用，或者通过扩展 rpi-web、原生桌面端 WorkrPi 获得 GUI 体验；二是把它当作一个零件，装进自己写的程序里，在自己的进程里运行 agent。当然，rpi 生态下也有现成的 MCP、A2A 插件，方便用户在自己的工作流中使用 rpi。</li></ul>
+<h2>二、生态</h2>
 <h3>官方七仓，社区若干</h3>
 <p><b>官方</b></p>
-<p>简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。</p>
+<p>简言之，主仓 pi-rust 提供模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。</p>
 <table>
 <tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
 <tr><td><b>bigfish1913/pi-rust</b>（429★，2026-12-20）</td><td>官方</td><td>运行时本体，11 个 crate，单一版本号。rpi 命令、SDK、插件 ABI</td></tr>
@@ -61,7 +61,7 @@
 <tr><td><b>pi-rust/rpi-docs</b></td><td>官方</td><td>文档站（VitePress，中英双语）：扩展、Package、Skill、桌面插件等文档</td></tr>
 </table>
 <p><b>社区</b></p>
-<p>社区扩展不在官方 org 里。根据官方扩展仓的 README，扩展可以留在自己的 GitHub 仓库。catalog 收录不要求把源码搬进官方 workspace。并且，社区仓库要先过官方审核才能被收录，以期保障扩展的安全性和可靠性。下表为部分社区扩展或rpi相关应用仓库，由个人维护。</p>
+<p>社区扩展不在官方 org 里。根据官方扩展仓的 README，扩展可以留在自己的 GitHub 仓库，catalog 收录不要求把源码搬进官方 workspace。此外，社区仓库要先通过官方审核才能被收录，以保障扩展的安全性和可靠性。下表列出部分社区扩展或 rpi 相关应用仓库，均由个人维护。</p>
 <table>
 <tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
 <tr><td><b>DavidHinton-xcpc/WebrPi</b></td><td>社区个人</td><td>Android WebView 壳，给 rpi-web 当手机 App（不是独立的原生聊天前端，只是便利远程遥控）</td></tr>
@@ -72,52 +72,53 @@
 <tr><td><b>AleAndForCode/rpi-nix</b>、<b>Yourstandby/RPiForge</b></td><td>社区个人</td><td>Nix 打包。Rust + Tauri 桌面外壳</td></tr>
 </table>
 <h3>六个入口，一个核心</h3>
-<p>可以说，六个入口共用一个核心，即执行永远在rpi宿主上，外面这层壳只负责显示和交互。这与仓库的分野是一致的。</p>
+<p>可以说，六个入口共用一个核心：执行永远在 rpi 宿主上，外面这层壳只负责显示和交互。这与仓库的分工是一致的。</p>
 <p><b>① 终端 TUI，<code>rpi</code></b>（主入口）</p>
-<p>终端交互界面，项目安装后只需要在终端内输入‘rpi’即可唤起。</p>
-<p>官方建议再装一个 <code>rpi install rpi-tui</code> 扩展。这个是 rpi-extension 仓发布的<b>独立终端前端扩展</b>，通过原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的<b>内置原生 TUI</b> 已停止更新，往后会移除，也可用 <code>--native-tui</code> 临时指定。</p>
+<p>终端交互界面。安装后，在终端中输入 <code>rpi</code> 即可唤起。</p>
+<p>官方建议再装一个 <code>rpi install rpi-tui</code> 扩展。这是 rpi-extension 仓库发布的<b>独立终端前端扩展</b>，作为原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的<b>内置原生 TUI</b> 已停止更新，之后会移除，但可用 <code>--native-tui</code> 临时指定启用。</p>
 <p><img src="img/rpi-interactive.png" alt="rpi 交互 TUI"></p>
-<p class="cap">rpi 交互 TUI。复用仓库 README，<code>docs/images/rpi-interactive.png</code>。</p>
+<p class="cap">rpi 交互 TUI。复用仓库 README 中的 <code>docs/images/rpi-interactive.png</code>。</p>
 <p><b>② 桌面 GUI，WorkrPi</b></p>
-<p>桌面界面用 GPUI（Zed 编辑器团队的框架）画出项目树、对话和 Git 差异，支持macOS、Windows、Linux。就算你觉得rpi还不够成熟，不能融入你的工作流，workrpi还能经 ACP 协议换后端，Claude、Codex、OpenCode、Pi都支持。Android，iOS手机和平板能跨网漫游，远程遥控主机继续干活。</p>
-<p>当前WorkrPi还处于内测阶段，的确还有不少小问题等待解决；但考虑到目前维护者的主要精力放在完善这一rpi的桌面端，而且还有不少社区伙伴参与debug,可以预见的是，不久之后，WorkrPi会成为GPUI版图中的杰出产品。</p>
+<p>桌面界面用 GPUI（Zed 编辑器团队的框架）绘制项目树、对话和 Git 差异，支持 macOS、Windows 和 Linux。就算你觉得 rpi 还不够成熟、不能融入你的工作流，WorkrPi 也能通过 ACP 协议更换后端，支持 Claude、Codex、OpenCode 和 Pi。Android 和 iOS 手机、平板能跨网漫游，远程操控主机继续干活。</p>
+<p>当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。</p>
 <p><img src="img/phone-517715a7d3.png" alt="手机跨网漫游"></p>
 <p class="cap">手机经「工作协同」漫游连回电脑。</p>
 <p><img src="img/rpi-work-desktop.png" alt="WorkrPi 桌面"></p>
 <p class="cap">WorkrPi 桌面，对话和 Git 差异并排。</p>
 <p><b>③ 浏览器，<code>rpi-web</code></b></p>
-<p>这是一个浏览器工作区，用户可以按项目管会话，看回复、工具卡片、文件和 Diff。如前文所说，真正读写文件、执行命令、调用模型的是服务端的 rpi，浏览器只负责显示和交互，是一个轻量的前端。作为一个薄的 web 前端，它提供了必要的 GUI 体验。较原生 CLI，会话仍是同一个 <code>rpi --mode rpc</code> 子进程；额外开销主要是宿主里的 HTTP/SSE 服务和一个浏览器页面，没有独立的 Node 前端进程。但这是值得的。</p>
-<p>除了ui界面的升级，web应用更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。 <img src="img/rpi-web.png" alt="rpi-web 浏览器工作区"></p>
+<p>这是一个浏览器工作区，用户可以按项目管理会话，查看回复、工具卡片、文件和 Diff。如前文所说，真正读写文件、执行命令、调用模型的是服务端的 rpi，浏览器只负责显示和交互，是一个轻量的前端。作为一个薄前端，它提供了必要的 GUI 体验。与原生 CLI 相比，会话仍使用同一个 <code>rpi --mode rpc</code> 子进程；额外开销主要是宿主里的 HTTP/SSE 服务和一个浏览器页面，没有独立的 Node 前端进程。但这是值得的。</p>
+<p>除了 UI 界面的升级，Web 应用也更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。</p>
+<p><img src="img/rpi-web.png" alt="rpi-web 浏览器工作区"></p>
 <p class="cap">rpi-web 浏览器工作区。</p>
 <p><img src="img/shells.svg" alt="六扇门，一个后台"></p>
 <p class="cap">同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。</p>
 <p><b>④ 远程模式，server / client</b></p>
-<p>服务端无头跑 agent，启动时打印一个 token，客户端本地什么都不带。考虑到rpi具有出色的性能表现，极低的内存占用，在面向边缘设备的agent的应用场景，rpi或许是个好的选择。</p>
+<p>服务端无头运行 agent，启动时打印一个 token，客户端本地不需要携带什么。考虑到 rpi 具有出色的性能表现和极低的内存占用，在面向边缘设备的 Agent 应用场景中，它或许是个好选择。</p>
 <p><b>⑤ MCP 服务器，反向调用</b></p>
-<p>rpi也能反过来当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调你本机的 agent。推荐的入口是随 Release 分发、独立可执行的 <code>rpi-mcp-bridge</code>（stdio 或 Streamable HTTP），扩展本身提供 <code>rpi --mcp</code>。MCP服务器这一实现形式体现了rpi这一小而美的运行时的可复用性。值得注意的是，该方案的详细技术博客也曾被微信公众号「Rust语言中文社区」转发：<a href="https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A">《把 rpi 变成 MCP 服务器：让别的 AI 客户端调用你本机的 Agent》</a>，原文在<a href="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/">作者博客</a>。</p>
+<p>rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调用你本机的 agent。推荐的入口是随 Release 分发、可独立执行的 <code>rpi-mcp-bridge</code>（stdio 或 Streamable HTTP），扩展本身提供 <code>rpi --mcp</code>。MCP 服务器这一实现形式，体现了 rpi 这一小而美的运行时的可复用性。值得注意的是，介绍该方案的技术博客文章也曾被微信公众号「Rust语言中文社区」转发：<a href="https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A">《把 rpi 变成 MCP 服务器：让别的 AI 客户端调用你本机的 Agent》</a>，原文在<a href="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/">作者博客</a>。</p>
 <p><img src="img/mcp-call.png" alt="MCP 调用"></p>
 <p class="cap">MCP 模式，别的 Agent 调到你本机的 agent。</p>
 <p><b>⑥ 嵌入 SDK，library-first 的落点</b></p>
-<p>agent 的循环本身就是个库，引 <code>rpi-agent</code> 加 <code>rpi-ai</code> 两个 crate，就能在你自己进程里跑 agent，不用去开子进程再解析它的标准输出。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p>Agent 的循环本身就是个库，引入 <code>rpi-agent</code> 加 <code>rpi-ai</code> 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <p><img src="img/rpi-sdk-demo.gif" alt="SDK 用法 demo"></p>
-<p class="cap">examples/minimal 同款 SDK demo。faux provider，离线，无 API key。复用仓库 README，<code>docs/images/rpi-sdk-demo.gif</code>。</p>
+<p class="cap">examples/minimal 同款 SDK demo。faux provider，离线运行，无需 API key。复用仓库 README 中的 <code>docs/images/rpi-sdk-demo.gif</code>。</p>
 <h3>插件体系</h3>
-<p>rpi的插件系统与pi的类似，为agent提供现成的增量功能模块，比如子代理，todo,ask_user等等。它和 rpi 之间靠一份固定的接口对接（详见下一节）。插件除了挂工具，还能挂模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。</p>
-<p>当然，以上描述是针对原生tui的。近期维护者已将tui独立出来变成扩展。同时，rpi-web和workrpi不断完善，可用性大幅提升。因此，部分插件开发的复杂度和维护成本上升。譬如ui设计，原先只要考虑一个平台（tui）现在要考虑三个平台。后续我们会对扩展进行分类，标注出其适配哪些场景（tui,rpi-web,desktop或者都支持），便于用户选用和开发者贡献。</p>
-<h2>三，技术实现</h2>
+<p>rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模块，比如子代理、todo、ask_user 等。插件和 rpi 之间靠一套固定的接口对接（详见下文）。插件除了挂载工具，还能挂载模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。</p>
+<p>当然，以上描述针对的是原生 TUI。近期维护者已将 TUI 独立出来做成扩展；同时，rpi-web 和 WorkrPi 不断完善，可用性大幅提升，因此部分插件的开发复杂度和维护成本上升。譬如 UI 设计，原先只需考虑一个平台（TUI），现在要考虑三个平台。后续我们会对扩展进行分类，标注其适配的场景（tui、rpi-web、desktop 或者都支持），便于用户选用和开发者贡献。</p>
+<h2>三、技术实现</h2>
 <h3>一条链，明确上下游关系</h3>
-<p>整个项目拆成 11 个 crate（Rust 的包）。主链是 <code>rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness</code>，依赖只能顺着箭头走；CONTRIBUTING 写明反向依赖会在评审时被拒绝。<code>rpi-runtime</code> 挂在 <code>rpi-ai</code> 下面，<code>rpi-durable</code> 和 <code>rpi-tui</code> 不依赖任何 rpi 自己的包，<code>rpi-plugin-sdk</code> 是叶子包（通常不依赖 rpi 运行时，只有可选 <code>provider</code> feature 才拉 <code>rpi-ai</code>），<code>rpi-extensions</code> 由 <code>rpi-plugin-sdk</code> 加 <code>rpi-ai</code> / <code>rpi-agent</code> 组成，<code>rpi-cli</code> 在最上面做装配。11 个包共用一个版本号，当前为 1.4.0。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p>整个项目拆成 11 个 crate（Rust 的包）。主链是 <code>rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness</code>，依赖只能沿箭头方向引入；CONTRIBUTING 写明反向依赖会在评审时被拒绝。<code>rpi-runtime</code> 挂在 <code>rpi-ai</code> 下面，<code>rpi-durable</code> 和 <code>rpi-tui</code> 不依赖任何 rpi 自身的包，<code>rpi-plugin-sdk</code> 是叶子包（通常不依赖 rpi 运行时，只有可选的 <code>provider</code> feature 才会引入 <code>rpi-ai</code>），<code>rpi-extensions</code> 由 <code>rpi-plugin-sdk</code> 和 <code>rpi-ai</code> / <code>rpi-agent</code> 组成，<code>rpi-cli</code> 位于最上层，负责装配。11 个包共用一个版本号，当前为 1.4.0。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <p><img src="img/crates.svg" alt="crate 分层与依赖方向"></p>
 <p class="cap">crate 分层与依赖方向。主链单向往右，外围包各挂各的。</p>
 <h3>崩溃之后，从检查点继续</h3>
-<p>会话存成一棵树，写进 JSONL 文件，流式 assistant 帧会作为进度记录写入，durable writer 按最多 32 条或约 50 ms 聚合，并在绑定 assistant entry 前强制 flush。进程中途崩了，下次从已经提交的帧接着跑，不用整轮重来。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p>会话以树形结构存储，写入 JSONL 文件。流式 assistant 帧会作为进度记录写入，durable writer 按最多 32 条或约 50 ms 聚合，并在绑定 assistant entry 前强制 flush。进程中途崩溃后，下次会从已经提交的帧继续运行，不用整轮重来。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <h3>插件接口，怎么应对版本迭代</h3>
-<p>插件是单独编译出来的动态库（<code>#[repr(C)]</code> 的 cdylib），接口是手写的 C ABI，panic 用 <code>catch_unwind</code> 拦在边界内，还带 <code>abi_version</code> 与 <code>struct_size</code> 版本协商。两端可以由不同编译器版本构建，但宿主与 SDK 的 ABI 契约变更时，扩展仍需按文档重建。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p>插件是单独编译出来的动态库（<code>#[repr(C)]</code> 的 cdylib），接口是手写的 C ABI，panic 用 <code>catch_unwind</code> 拦截在边界内，并通过 <code>abi_version</code> 与 <code>struct_size</code> 进行版本协商。两端可以用不同版本的编译器构建，但宿主与 SDK 的 ABI 契约变更时，扩展仍需按文档重新构建。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <h3>离线测试，不靠运气</h3>
-<p><code>faux</code> provider 是一个假模型，不联网，按事先写好的剧本吐回复。它和真实模型走同一套接口，是一等公民，测会话恢复、工具循环这些 agent 自己的逻辑时能避免因为网络抖动误报。真实的 HTTP provider 在 feature flag 后面，测试套件没开就不会联网。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p><code>faux</code> provider 是一个假模型，不联网，按事先写好的剧本给出回复。它是一等公民，和真实模型走同一套接口，在测试会话恢复、工具循环这些 agent 自身逻辑时，能避免因网络抖动而误报。真实的 HTTP provider 放在 feature flag 后面，测试套件未开启它时就不会联网。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <h3>性能，只看运行时开销</h3>
 <p>下面这组数字来自同一台机器、同一次测试，两边都是 v1.4.0。</p>
-<p>测试条件：Linux x86_64，Intel i5-4210U，4 个逻辑核，Node 24.20.0；rpi 用 GitHub Release 的 Linux 官方二进制，pi 用本机 npm 安装的 <code>@earendil-works/pi-coding-agent@1.4.0</code>。两边都离线跑，每次用全新的临时配置目录（分别设置 <code>RPI_OFFLINE</code> / <code>RPI_CODING_AGENT_DIR</code> 和 <code>PI_OFFLINE</code> / <code>PI_CODING_AGENT_DIR</code>，不读真实的 <code>~/.rpi/agent</code> 和机器上的全局扩展），丢弃 2 次预热后取 7 次中位，脚本是仓库里的 <code>scripts/bench-vs-pi.mjs</code>。</p>
+<p>测试条件：Linux x86_64，Intel i5-4210U，4 个逻辑核，Node 24.20.0；rpi 使用 GitHub Release 的 Linux 官方二进制，pi 使用本机 npm 安装的 <code>@earendil-works/pi-coding-agent@1.4.0</code>。两边都在离线模式下运行，每次使用全新的临时配置目录（分别设置 <code>RPI_OFFLINE</code> / <code>RPI_CODING_AGENT_DIR</code> 和 <code>PI_OFFLINE</code> / <code>PI_CODING_AGENT_DIR</code>，不读取真实的 <code>~/.rpi/agent</code> 和机器上的全局扩展），丢弃 2 次预热结果后，取 7 次的中位数；脚本是仓库里的 <code>scripts/bench-vs-pi.mjs</code>。</p>
 <table>
 <tr><th>指标</th><th>rpi 1.4.0（Rust）</th><th>pi 1.4.0（TypeScript，Node 24.20.0）</th><th>差距</th></tr>
 <tr><td><code>--version</code> 中位耗时</td><td><b>4.7 ms</b></td><td>390.9 ms</td><td><b>82.7×</b></td></tr>
@@ -125,46 +126,46 @@
 <tr><td>就绪常驻内存（RSS）</td><td><b>27.0 MiB</b></td><td>110.6 MiB</td><td><b>4.1×</b></td></tr>
 <tr><td>安装体积</td><td>单文件 59.0 MiB（Linux 压缩包 23.7 MiB）</td><td>npm 目录 106.7 MiB + Node 120.6 MiB</td><td><b>约 3.9×</b></td></tr>
 </table>
-<p>冷启动的定义是：从 <code>spawn()</code> 之前开始计时，到子进程在 JSONL 命令通道上回答第一个 <code>get_state</code> 请求为止，包含进程创建、参数解析、配置、模型目录、工具注册等初始化，不包含进程退出和任何模型、工具工作。内存是 agent 就绪后另起一轮读到的 RSS。</p>
-<p><b>注意</b>，官方 README 里还有一组 Windows 11 上的数字（<code>--version</code> 17.5 ms 对 169.5 ms、冷启动 17.7 ms 对 189.5 ms、就绪 RSS 12.0 MiB 对 91.5 MiB），系统和版本都不同，绝对值不要和上表混着比，看倍数和量级就好；测量方法和原始每轮数据在仓库的 <code>docs/performance/benchmark-vs-pi.md</code>。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md" data-quote="Environment: Windows 11 (build 26200) / x86_64, rustc 1.97.1 `--release`, Node v25.9.0."><span class="ref">[8]</span></span></p>
-<p>这一性能上的出色表现和rpi的架构密不可分：</p>
-<ul><li><b>原生单二进制，启动基本就是进程创建。</b> rpi 用 Rust 编成本机代码，发布物就是一个 <code>rpi</code> 可执行文件，不用拉起 Node/V8，也没有 <code>node_modules</code> 树要解析。官方 Windows 基准里 <code>--version</code> 17.5 ms 和冷启动 17.7 ms 几乎相等，说明进程起来之后初始化几乎不额外花时间；pi 那边 <code>--version</code> 169.5 ms、冷启动 189.5 ms，大头是 Node 启动，约 20 ms 才是它自己的 JS 初始化。</li></ul>
-<ul><li><b>release 构建做了体积优化。</b> <code>Cargo.toml</code> 的 release profile 配了 <code>lto = &quot;thin&quot;</code>、<code>codegen-units = 16</code>、<code>strip = &quot;symbols&quot;</code>，装出来的就是这一份优化过的二进制，用户机器上不需要 Rust 工具链。</li></ul>
-<ul><li><b>库和命令行是同一套实现。</b> agent 循环、工具、Provider、会话都在 crate 里，<code>rpi</code> 命令只是装好的壳；内建工具同进程执行，不用再 fork 子进程。</li></ul>
-<ul><li><b>内存省在没有整棵 JS 依赖。</b> 就绪时只加载所需模块；按前面并发一节的官方 Host 基准，1000 个闲置 agent 放在一个 Host 进程里总共 58.3–60.8 MiB。持久化上，流式帧由 durable writer 按最多 32 条或约 50 ms 聚合写进 JSONL，减少每帧一次文件追加的开销，同时保留已经提交的进度前缀。</li></ul>
-<p><b>注意</b>，这张表只量运行时开销：启动、就绪内存、安装体积。模型推理延迟、工具循环吞吐、长会话内存增长和 TUI 帧成本都不在表里，模型能力也不在比较范围。想在自己的机器上复现，仓库 README 的 Install 和 Performance 两节有完整命令，核心是 <code>node scripts/bench-vs-pi.mjs --pi &lt;path-to-pi&gt; --runs 7 --warmup 2</code>。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p>冷启动的定义是：从 <code>spawn()</code> 之前开始计时，到子进程在 JSONL 命令通道上回答第一个 <code>get_state</code> 请求为止，包含进程创建、参数解析、配置、模型目录、工具注册等初始化工作，不包含进程退出以及任何模型或工具的工作。内存是 agent 就绪后另起一轮读取到的 RSS。</p>
+<p><b>注意</b>，官方 README 里还有一组 Windows 11 上的数字（<code>--version</code> 17.5 ms 对 169.5 ms、冷启动 17.7 ms 对 189.5 ms、就绪 RSS 12.0 MiB 对 91.5 MiB），系统和版本都不同，绝对值不要与上表直接比较，看倍数和量级即可；测量方法和原始每轮数据都在仓库的 <code>docs/performance/benchmark-vs-pi.md</code>。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md" data-quote="Environment: Windows 11 (build 26200) / x86_64, rustc 1.97.1 `--release`, Node v25.9.0."><span class="ref">[8]</span></span></p>
+<p>这样的性能表现与 rpi 的架构密不可分：</p>
+<ul><li><b>原生单二进制，启动基本就是进程创建。</b> rpi 用 Rust 编译成本机代码，发布物就是一个 <code>rpi</code> 可执行文件，不用拉起 Node/V8，也没有 <code>node_modules</code> 目录树需要解析。官方 Windows 基准里 <code>--version</code> 17.5 ms 和冷启动 17.7 ms 几乎相等，说明进程启动之后，初始化几乎不额外耗时；pi 的 <code>--version</code> 为 169.5 ms、冷启动为 189.5 ms，大头是 Node 启动，约 20 ms 才是它自己的 JS 初始化。</li></ul>
+<ul><li><b>release 构建做了体积优化。</b> <code>Cargo.toml</code> 的 release profile 配置了 <code>lto = &quot;thin&quot;</code>、<code>codegen-units = 16</code>、<code>strip = &quot;symbols&quot;</code>，安装得到的就是这份优化过的二进制，用户机器上不需要 Rust 工具链。</li></ul>
+<ul><li><b>库和命令行是同一套实现。</b> agent 循环、工具、Provider、会话都在 crate 里，<code>rpi</code> 命令只是装配好的外壳；内置工具在同一进程内执行，不用再 fork 子进程。</li></ul>
+<ul><li><b>内存的节省来自不需要加载整棵 JS 依赖树。</b> 就绪时只加载所需模块；根据前面并发一节引用的官方 Host 基准，1000 个闲置 agent 放在一个 Host 进程里时总共占用 58.3–60.8 MiB。在持久化方面，流式帧由 durable writer 按最多 32 条或约 50 ms 聚合写入 JSONL，减少每帧一次文件追加的开销，同时保留已经提交的进度前缀。</li></ul>
+<p><b>注意</b>，这张表只衡量运行时开销：启动、就绪内存和安装体积。模型推理延迟、工具循环吞吐、长会话内存增长和 TUI 帧成本都不在测量范围内，模型能力也不在比较范围内。想在自己的机器上复现，仓库 README 的 Install 和 Performance 两节有完整命令，核心命令是 <code>node scripts/bench-vs-pi.mjs --pi &lt;path-to-pi&gt; --runs 7 --warmup 2</code>。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
 <h3>并发，Host 把运行时摊薄</h3>
-<p>1000 个 Mini Agent 同时等模型回复，各开一个进程约占 3.89 GiB（原始采样 3,985.23 MiB）。换成 4 个 Host 加 1 个 Python 批量客户端的共享组，只占 410.43 MiB，省了 89.7%。<span class="src" data-src="https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/" data-quote="pi-rust 是用 Rust 实现的 Pi 编码助手"><span class="ref">[2]</span></span></p>
-<p>条件是 Mini 模式，每条任务独立会话、独立连接。独立组的 1000 个进程要建 1000 套 Tokio 运行时，共享组 4 个 Host 各建一套，差距就来自这里。</p>
-<p>同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程 <code>phys_footprint</code> 中位数 58.28 / 60.84 MiB）：1000 个闲置 agent 共 58.3 到 60.8 MiB。它量的是纯闲置、无扩展无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一测试。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md" data-quote="In each run, `rpi host status` reported **1,000 registered, 1,000 resident and 1,000 owners**. Each agent had its own empty JSONL session. All shared one workspace. No extensions, tools or model requests were involved."><span class="ref">[9]</span></span></p>
+<p>1000 个 Mini Agent 同时等待模型回复时，每个任务各开一个进程总共约占 3.89 GiB（原始采样 3,985.23 MiB）。换成 4 个 Host 加 1 个 Python 批量客户端的共享组后，只占 410.43 MiB，节省了 89.7%。<span class="src" data-src="https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/" data-quote="pi-rust 是用 Rust 实现的 Pi 编码助手"><span class="ref">[2]</span></span></p>
+<p>测试条件是 Mini 模式，每个任务使用独立的会话和连接。独立组的 1000 个进程需要创建 1000 套 Tokio 运行时，共享组的 4 个 Host 则各建一套，差距就来自这里。</p>
+<p>同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 <code>phys_footprint</code> 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md" data-quote="In each run, `rpi host status` reported **1,000 registered, 1,000 resident and 1,000 owners**. Each agent had its own empty JSONL session. All shared one workspace. No extensions, tools or model requests were involved."><span class="ref">[9]</span></span></p>
 <p><img src="img/memory-comparison-device.png" alt="1000 agent 内存对比"></p>
-<p class="cap">1000 个 Agent 并发，独立进程对共享组。复用博客[2]。</p>
-<h2>四，社区贡献</h2>
+<p class="cap">1000 个 Agent 并发，独立进程与共享组的对比。复用博客[2]。</p>
+<h2>四、社区贡献</h2>
 <h3>贡献概览</h3>
-<p>项目成立以来，我们始终积极回应社区的建议和贡献：</p>
-<p>截至2026-12-20 03:31 UTC，主仓自 2026-08-15 创建，429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。</p>
-<p>项目不是一个人撑起来的。GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等，后面还有只提过一两个 PR 的朋友。</p>
-<p>GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：issue 关闭 106 个（90.6%，中位 15.8 小时）；PR 已合并 527 个（中位 1.7 小时，其中 482 个在 24 小时内合并）。</p>
-<p>这些贡献分布在各个层面。xiaozou-second 主要修安装脚本、Host socket 路径、扩展目录警告和 TUI 输出清理；giovannirandykusuma 做了 RPC 的 <code>requireActive</code> 语义、按模型开启 Responses reasoning summaries，以及 CLI/TUI 测试；zji996 盯着 TUI 的排版、Markdown 标题和表格、help 与快捷键；yansigit 在 OAuth 刷新、凭据脱敏和插件 OAuth 取消上提了不少修复；robinwlive 给插件 SDK 加了 <code>ReloadModels</code>、<code>StopRound</code> 等能力，还处理了 macOS 原生件重签名；HQZ1111 做了 JSONL 行级存储和分页读取等存储层改进；gqf2008 修 Anthropic 工具 schema、工具结果相邻性和补全、provider 热切换；DavidHinton-xcpc 则长期在 TUI 主题、欢迎页、窗口恢复和各种细节上提交。这里只列了一部分，完整名单在 GitHub 的<a href="https://github.com/bigfish1913/pi-rust/graphs/contributors">贡献者页面</a>和每个 release 的说明里都能看到。</p>
-<p>其他仓库，尤其是扩展仓库和社区个人维护的仓库并没有一一陈列；社群反馈和提issue的贡献者也没能逐位列出。在此，感谢所有参与贡献的开发者的支持。</p>
+<p>自项目成立以来，我们始终积极回应社区的建议和贡献：</p>
+<p>截至 2026-12-20 03:31 UTC，主仓创建于 2026-08-15，现有 429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。</p>
+<p>项目不是一个人撑起来的。GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排序，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等；此外，还有一些只提过一两个 PR 的朋友。</p>
+<p>GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：117 个 issue 中关闭 106 个（90.6%，中位关闭时间 15.8 小时）；587 个 PR 中已合并 527 个（中位合并时间 1.7 小时，其中 482 个在 24 小时内合并）。</p>
+<p>这些贡献分布在各个层面。xiaozou-second 主要修复安装脚本、Host socket 路径、扩展目录警告和 TUI 输出清理；giovannirandykusuma 做了 RPC 的 <code>requireActive</code> 语义、按模型开启 Responses reasoning summaries，以及 CLI/TUI 测试；zji996 负责 TUI 的排版、Markdown 标题和表格、help 与快捷键；yansigit 在 OAuth 刷新、凭据脱敏和插件 OAuth 取消方面提交了不少修复；robinwlive 为插件 SDK 添加了 <code>ReloadModels</code>、<code>StopRound</code> 等能力，还处理了 macOS 原生件的重签名；HQZ1111 做了 JSONL 行级存储和分页读取等存储层改进；gqf2008 修复了 Anthropic 工具 schema、工具结果相邻性和补全以及 provider 热切换等问题；DavidHinton-xcpc 则长期在 TUI 主题、欢迎页、窗口恢复和各种细节方面提交改动。这里只列了一部分，完整名单可以在 GitHub 的<a href="https://github.com/bigfish1913/pi-rust/graphs/contributors">贡献者页面</a>和每个 release 的说明中看到。</p>
+<p>其他仓库，尤其是扩展仓库和社区个人维护的仓库并没有一一列出；社区反馈以及提出 issue 的贡献者也没能逐位列出。在此，感谢所有参与贡献的开发者。</p>
 <h3>贡献规则</h3>
 <p>贡献规则都写在仓库的 <a href="https://github.com/bigfish1913/pi-rust/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> 里，几条重要的：</p>
-<ul><li><b>先有 issue，再有 PR。</b> 每个 PR 必须引用一个已有的 issue（例如 <code>Closes #123</code>），CI 的 <code>Require linked issue</code> 检查会卡；文档和错别字清理也一样，维护者本人的 PR 和自动化 release PR 除外。</li></ul>
+<ul><li><b>先有 issue，再有 PR。</b> 每个 PR 必须引用一个已有的 issue（例如 <code>Closes #123</code>），否则 CI 的 <code>Require linked issue</code> 检查会拦截；文档和错别字清理的 PR 也一样，维护者本人的 PR 和自动化 release PR 除外。</li></ul>
 <ul><li><b>从 <code>main</code> 切分支，一次只做一件事。</b> 按 PR 模板填清楚改了哪些 crate、怎么验证。</li></ul>
-<ul><li><b>本地跑过门禁再提。</b> 格式化用 <code>cargo fmt --all -- --check</code>；CI 在 Linux 和 Windows 上跑 <code>cargo check --workspace --all-targets --locked</code>，<code>cargo test --workspace --locked</code> 只在 Linux 跑；并开启 <code>-D warnings</code>（rustdoc 警告也拒）；最低支持 Rust 1.88，CI 会用 1.88.0 额外检查。测试套件全离线，用 <code>faux</code> provider，不需要 API key，也不允许把依赖真实网络的测试塞进默认路径。</li></ul>
+<ul><li><b>本地跑过门禁再提。</b> 格式化用 <code>cargo fmt --all -- --check</code>；CI 在 Linux 和 Windows 上跑 <code>cargo check --workspace --all-targets --locked</code>，<code>cargo test --workspace --locked</code> 只在 Linux 跑；并开启 <code>-D warnings</code>（rustdoc 警告也会报错）；最低支持 Rust 1.88，CI 会用 1.88.0 额外检查。测试套件全离线，用 <code>faux</code> provider，不需要 API key，也不允许把依赖真实网络的测试塞进默认路径。</li></ul>
 <ul><li><b>提交信息用 Conventional Commits。</b> 例如 <code>feat(cli): ...</code>、<code>fix(tui): ...</code>，中英文都行，祈使句，标题控制在 72 字符以内。</li></ul>
 <ul><li><b>公共 API 和 ABI 守规矩。</b> 公共 API 在 minor 版本内只做增量，破坏性改动要升版本并写 CHANGELOG；新行为必须带测试，优先用内存执行环境和 <code>faux</code> provider。改 <code>rpi-plugin-sdk</code> 的插件 ABI 要在 PR 描述里写清版本协商方案；改 <code>rpi-harness</code> 的会话持久化要说明崩溃恢复行为。</li></ul>
 <ul><li><b>版本由维护者发。</b> 普通 PR 不改版本号，发布走 Actions → CI 的 <code>prepare_release</code>。安全漏洞不要开公开 issue，按 <code>SECURITY.md</code> 的私密流程报告。</li></ul>
 <ul><li><b>扩展不一定搬进官方仓。</b> 扩展可以留在自己的 GitHub 仓库，到官方扩展目录页面选择 Get listed 提交；社区仓库进入审核队列，自动通过和官方标记只留给官方仓库。想直接贡献官方扩展，就去 <code>pi-rust/rpi-extension</code>。</li></ul>
-<p>如果你在使用中发现了bugs,或者产生了好的idea,欢迎提issue或在社群社区反馈。如果愿意，也欢迎提pr。你的每次贡献我们都以诚相待。</p>
-<h2>五，结尾</h2>
-<p>看完项目介绍，如果你愿意体验一下rpi,以下是最快捷的上手指南：</p>
+<p>如果你在使用中发现了 bug，或者产生了好的 idea，欢迎提 issue 或在社群社区反馈。如果愿意，也欢迎提 PR。对每一份贡献，我们都以诚相待。</p>
+<h2>五、结尾</h2>
+<p>看完项目介绍，如果你愿意体验一下 rpi，以下是最快捷的上手指南：</p>
 <p>装好 <code>rpi</code>（Linux / macOS，脚本自动识别平台、下载最新 Release 并校验 SHA-256）：</p>
 <pre><code>
 curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
 </code></pre>
 <p>装完在项目目录里敲 <code>rpi</code> 就能进交互界面。想用官方推荐的终端前端，先运行 <code>rpi install rpi-tui</code>；第一次用把模型 key 放进环境变量（比如 <code>ANTHROPIC_API_KEY</code>），或者按 <a href="https://github.com/bigfish1913/pi-rust#readme">README</a> 的说明在 <code>~/.rpi/agent/models.json</code> 配一个 OpenAI 兼容网关。Windows 的 PowerShell 一行命令、npm（<code>npm install -g @bigfishnpm/rpi</code>）、<code>cargo install rpi-cli</code>、Homebrew 和 Scoop 的装法都在 README 的 Install 一节。</p>
-<p>最后，谢谢 Mario Zechner 和 Pi 的贡献者们打下的起点，也谢谢每一位给 rpi 提过 PR、报过 bug、写过文档、在群里回答问题、在 WorkrPi 内测里帮忙 debug 的朋友。是这些代码、issue 和讨论让一个 8 月才开的仓库走到今天。rpi 还年轻，没有形成一个无法撼动的大ego,插件 ABI、桌面端、文档和扩展生态都有大量可以做的事；不管你是想找一个轻量的编程 agent 自用，还是想用 Rust 写自己的 agent 或插件，都欢迎来仓库看看，点个 star，开一个 issue 或 PR，或者到 README 里的微信群、Telegram 群里打个招呼。期待在社区里见到你。</p>
+<p>最后，谢谢 Mario Zechner 和 Pi 的贡献者们打下的起点，也谢谢每一位给 rpi 提过 PR、报过 bug、写过文档、在群里回答问题、在 WorkrPi 内测中帮忙 debug 的朋友。是这些代码、issue 和讨论让一个 8 月才开的仓库走到今天。rpi 还年轻，还没有形成无法撼动的大 ego，插件 ABI、桌面端、文档和扩展生态都有大量可以做的事；不管你是想找一个轻量的编程 agent 自用，还是想用 Rust 写自己的 agent 或插件，都欢迎来仓库看看，点个 star，开一个 issue 或 PR，或者到 README 里的微信群、Telegram 群里打个招呼。期待在社区里见到你。</p>
 <div id="srcpop">
   <span class="pop-close">✕</span>
   <div class="pop-title">来源</div>
