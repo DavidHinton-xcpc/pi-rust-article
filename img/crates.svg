@@ -16,7 +16,7 @@
   <!-- cli bar -->
   <rect class="box" x="20" y="14" width="900" height="50" rx="10"/>
   <text class="lbl" x="36" y="36">rpi-cli</text>
-  <text class="sub" x="36" y="53">装配命令行；直接依赖其余 9 个产品 crate，rpi-durable 经 harness 间接引入。</text>
+  <text class="sub" x="36" y="53">装配命令行；直接依赖其余 9 个产品 crate（不含 rpi-durable，经 harness 间接引入）。</text>
 
   <!-- row 2 assembly / satellites -->
   <rect class="box" x="300" y="104" width="210" height="44" rx="8"/>
@@ -89,7 +89,7 @@
   <!-- plugin-sdk -> tools (names-only, dashed) -->
   <path class="link" d="M500,360 L500,302" stroke-dasharray="4 3"/>
 
-  <text class="tag" x="20" y="430">箭头从被依赖方指向使用方。浅蓝是主链，其余是外围包；图中画 rpi-cli 的主要装配边，完整边见各 crates/*/Cargo.toml（v1.3.0，2026-12-18）。</text>
+  <text class="tag" x="20" y="430">箭头从被依赖方指向使用方。浅蓝是主链，其余是外围包；图中画 rpi-cli 的主要装配边，完整边见各 crates/*/Cargo.toml（v1.4.0，2026-12-20）。</text>
   <text class="tag" x="20" y="450">虚线 rpi-plugin-sdk → rpi-tools 仅共享环境变量名，不链接调用；rpi-plugin-sdk 无 rpi 依赖，只有可选 provider feature 才拉 rpi-ai。</text>
   <text class="tag" x="20" y="470">rpi-tui 既是库 crate（终端 UI 原语），也是 pi-rust/rpi-extension 的独立终端前端扩展名；本图只画 crate，不表示扩展。</text>
   <text class="tag" x="20" y="490">workspace 另有 4 个非发布 example 成员（examples/minimal、tools、tui、plugin-stub），不计入 11 个产品 crate。</text>
