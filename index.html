@@ -21,6 +21,7 @@
          font-family: ui-monospace, monospace; font-size: .88em; }
   .meta { color: #666; font-size: .85rem; }
   img { max-width: 100%; border-radius: 6px; border: 1px solid #ddd; display: block; margin: .6rem 0; }
+  img.mobile-shot { width: min(100%, 360px); margin: .6rem auto; }
   .cap { color: #777; font-size: .8rem; margin: -.3rem 0 1rem; }
   ol.foot { font-size: .82rem; color: #444; }
   ol.foot li { margin-bottom: .35rem; }
@@ -73,32 +74,32 @@
 </table>
 <h3>六个入口，一个核心</h3>
 <p>可以说，六个入口共用一个核心：执行永远在 rpi 宿主上，外面这层壳只负责显示和交互。这与仓库的分工是一致的。</p>
+<p><img src="img/shells.svg" alt="六扇门，一个后台"></p>
+<p class="cap">同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。</p>
 <p><b>① 终端 TUI，<code>rpi</code></b>（主入口）</p>
 <p>终端交互界面。安装后，在终端中输入 <code>rpi</code> 即可唤起。</p>
 <p>官方建议再装一个 <code>rpi install rpi-tui</code> 扩展。这是 rpi-extension 仓库发布的<b>独立终端前端扩展</b>，作为原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的<b>内置原生 TUI</b> 已停止更新，之后会移除，但可用 <code>--native-tui</code> 临时指定启用。</p>
 <p><img src="img/rpi-interactive.png" alt="rpi-tui 欢迎页"></p>
-<p class="cap">rpi-tui 扩展的欢迎页（v0.24.4，rpi 1.4.0）。</p>
+<p class="cap">rpi-tui 扩展的暗色欢迎页（v0.24.4，rpi 1.4.0）。</p>
 <p><b>② 桌面 GUI，WorkrPi</b></p>
 <p>桌面界面用 GPUI（Zed 编辑器团队的框架）绘制项目树、对话和 Git 差异，支持 macOS、Windows 和 Linux。就算你觉得 rpi 还不够成熟、不能融入你的工作流，WorkrPi 也能通过 ACP 协议更换后端，支持 Claude、Codex、OpenCode 和 Pi。Android 和 iOS 手机、平板能跨网漫游，远程操控主机继续干活。</p>
 <p>当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。</p>
-<p><img src="img/phone-517715a7d3.png" alt="手机端跟进任务"></p>
-<p class="cap">手机端跟进任务，展开工具记录。</p>
+<p><img src="img/workrpi-mobile.gif" alt="WorkrPi 手机端演示"></p>
+<p class="cap">WorkrPi 手机端：扫码绑定、手机确认、局域网互联与跨网漫游（v0.1.71 官方界面演示）。</p>
 <p><img src="img/rpi-work-desktop.png" alt="WorkrPi 桌面"></p>
 <p class="cap">WorkrPi 桌面：侧边栏、对话和 Git 差异（v0.1.71，深色主题）。</p>
 <p><b>③ 浏览器，<code>rpi-web</code></b></p>
 <p>这是一个浏览器工作区，用户可以按项目管理会话，查看回复、工具卡片、文件和 Diff。如前文所说，真正读写文件、执行命令、调用模型的是服务端的 rpi，浏览器只负责显示和交互，是一个轻量的前端。作为一个薄前端，它提供了必要的 GUI 体验。与原生 CLI 相比，会话仍使用同一个 <code>rpi --mode rpc</code> 子进程；额外开销主要是宿主里的 HTTP/SSE 服务和一个浏览器页面，没有独立的 Node 前端进程。但这是值得的。</p>
 <p>除了 UI 界面的升级，Web 应用也更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。</p>
 <p><img src="img/rpi-web.png" alt="rpi-web 浏览器工作区"></p>
-<p class="cap">rpi-web 浏览器工作区。</p>
-<p><img src="img/rpi-web-mobile.png" alt="rpi-web 手机端"></p>
-<p class="cap">rpi-web 手机端。</p>
-<p><img src="img/shells.svg" alt="六扇门，一个后台"></p>
-<p class="cap">同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。</p>
+<p class="cap">rpi-web 浏览器工作区（最新前端）。</p>
+<p><img class="mobile-shot" src="img/rpi-web-mobile.gif" alt="rpi-web 手机端"></p>
+<p class="cap">rpi-web 手机端：展开工具记录与 Diff（最新前端，780×1688 动图）。</p>
 <p><b>④ 远程模式，server / client</b></p>
 <p>服务端无头运行 agent，启动时打印一个 token，客户端本地不需要携带什么。考虑到 rpi 具有出色的性能表现和极低的内存占用，在面向边缘设备的 Agent 应用场景中，它或许是个好选择。</p>
 <p><b>⑤ MCP 服务器，反向调用</b></p>
 <p>rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调用你本机的 agent。推荐的入口是随 Release 分发、可独立执行的 <code>rpi-mcp-bridge</code>（stdio 或 Streamable HTTP），扩展本身提供 <code>rpi --mcp</code>。MCP 服务器这一实现形式，体现了 rpi 这一小而美的运行时的可复用性。值得注意的是，介绍该方案的技术博客文章也曾被微信公众号「Rust语言中文社区」转发：<a href="https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A">《把 rpi 变成 MCP 服务器：让别的 AI 客户端调用你本机的 Agent》</a>，原文在<a href="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/">作者博客</a>。</p>
-<p><img src="img/mcp-call.png" alt="MCP 调用"></p>
+<p><img src="img/mcp-call.svg" alt="MCP 调用"></p>
 <p class="cap">MCP 模式，别的 Agent 调到你本机的 agent。</p>
 <p><b>⑥ 嵌入 SDK，library-first 的落点</b></p>
 <p>Agent 的循环本身就是个库，引入 <code>rpi-agent</code> 加 <code>rpi-ai</code> 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
@@ -140,7 +141,7 @@
 <p>1000 个 Mini Agent 同时等待模型回复时，每个任务各开一个进程总共约占 3.89 GiB（原始采样 3,985.23 MiB）。换成 4 个 Host 加 1 个 Python 批量客户端的共享组后，只占 410.43 MiB，节省了 89.7%。<span class="src" data-src="https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/" data-quote="pi-rust 是用 Rust 实现的 Pi 编码助手"><span class="ref">[2]</span></span></p>
 <p>测试条件是 Mini 模式，每个任务使用独立的会话和连接。独立组的 1000 个进程需要创建 1000 套 Tokio 运行时，共享组的 4 个 Host 则各建一套，差距就来自这里。</p>
 <p>同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 <code>phys_footprint</code> 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md" data-quote="In each run, `rpi host status` reported **1,000 registered, 1,000 resident and 1,000 owners**. Each agent had its own empty JSONL session. All shared one workspace. No extensions, tools or model requests were involved."><span class="ref">[9]</span></span></p>
-<p><img src="img/memory-comparison-device.png" alt="1000 agent 内存对比"></p>
+<p><img src="img/memory-comparison-device.svg" alt="1000 agent 内存对比"></p>
 <p class="cap">1000 个 Agent 并发，独立进程与共享组的对比。复用博客[2]。</p>
 <h2>四、社区贡献</h2>
 <h3>贡献概览</h3>

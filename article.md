@@ -51,6 +51,10 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 可以说，六个入口共用一个核心：执行永远在 rpi 宿主上，外面这层壳只负责显示和交互。这与仓库的分工是一致的。
 
+![六扇门，一个后台](img/shells.svg)
+
+*同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。*
+
 **① 终端 TUI，`rpi`**（主入口）
 
 终端交互界面。安装后，在终端中输入 `rpi` 即可唤起。
@@ -59,7 +63,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 ![rpi-tui 欢迎页](img/rpi-interactive.png)
 
-*rpi-tui 扩展的欢迎页（v0.24.4，rpi 1.4.0）。*
+*rpi-tui 扩展的暗色欢迎页（v0.24.4，rpi 1.4.0）。*
 
 **② 桌面 GUI，WorkrPi**
 
@@ -67,9 +71,9 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。
 
-![手机端跟进任务](img/phone-517715a7d3.png)
+![WorkrPi 手机端演示](img/workrpi-mobile.gif)
 
-*手机端跟进任务，展开工具记录。*
+*WorkrPi 手机端：扫码绑定、手机确认、局域网互联与跨网漫游（v0.1.71 官方界面演示）。*
 
 ![WorkrPi 桌面](img/rpi-work-desktop.png)
 
@@ -83,15 +87,11 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 ![rpi-web 浏览器工作区](img/rpi-web.png)
 
-*rpi-web 浏览器工作区。*
+*rpi-web 浏览器工作区（最新前端）。*
 
-![rpi-web 手机端](img/rpi-web-mobile.png)
+![rpi-web 手机端](img/rpi-web-mobile.gif)
 
-*rpi-web 手机端。*
-
-![六扇门，一个后台](img/shells.svg)
-
-*同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。*
+*rpi-web 手机端：展开工具记录与 Diff（最新前端，780×1688 动图）。*
 
 **④ 远程模式，server / client**
 
@@ -101,7 +101,7 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户端调用你本机的 agent。推荐的入口是随 Release 分发、可独立执行的 `rpi-mcp-bridge`（stdio 或 Streamable HTTP），扩展本身提供 `rpi --mcp`。MCP 服务器这一实现形式，体现了 rpi 这一小而美的运行时的可复用性。值得注意的是，介绍该方案的技术博客文章也曾被微信公众号「Rust语言中文社区」转发：[《把 rpi 变成 MCP 服务器：让别的 AI 客户端调用你本机的 Agent》](https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A)，原文在[作者博客](https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/)。
 
-![MCP 调用](img/mcp-call.png)
+![MCP 调用](img/mcp-call.svg)
 
 *MCP 模式，别的 Agent 调到你本机的 agent。*
 
@@ -178,7 +178,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 `phys_footprint` 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。[[9]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md)
 
-![1000 agent 内存对比](img/memory-comparison-device.png)
+![1000 agent 内存对比](img/memory-comparison-device.svg)
 
 *1000 个 Agent 并发，独立进程与共享组的对比。复用博客[2]。*
 

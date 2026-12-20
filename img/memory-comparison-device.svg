@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', sans-serif">
+  <style>
+    .bg { fill:#F7F4EA; }
+    .bar-bg { fill:#E4EAE0; }
+    .bar-muted { fill:#536663; }
+    .bar-green { fill:#006854; }
+    .eyebrow { font-size:22px; font-weight:700; fill:#172A26; }
+    .title { font-size:58px; font-weight:800; fill:#172A26; }
+    .subtitle { font-size:30px; fill:#536663; }
+    .label { font-size:38px; font-weight:700; fill:#172A26; }
+    .value { font-size:46px; font-weight:800; fill:#536663; }
+    .valueGreen { font-size:46px; font-weight:800; fill:#006854; }
+    .foot { font-size:25px; fill:#536663; }
+    .rule { stroke:#D6DDD0; stroke-width:2; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1200" height="740"/>
+
+  <rect x="66" y="62" width="8" height="34" rx="3" fill="#006854"/>
+  <text class="eyebrow" x="86" y="88">pi-rust 并发 Host 基准</text>
+
+  <text class="title" x="66" y="190">1000 个 Agent 的整组内存</text>
+  <text class="subtitle" x="66" y="244">同机两组 · phys_footprint</text>
+
+  <text class="label" x="66" y="372">非 Host · 独立进程</text>
+  <text class="value" x="1134" y="372" text-anchor="end">3,985 MiB</text>
+  <rect class="bar-bg" x="66" y="392" width="1068" height="34" rx="8"/>
+  <rect class="bar-muted" x="66" y="392" width="1024" height="34" rx="8"/>
+
+  <text class="label" x="66" y="530">Host · 批量提交</text>
+  <text class="valueGreen" x="1134" y="530" text-anchor="end">410 MiB</text>
+  <rect class="bar-bg" x="66" y="550" width="1068" height="34" rx="8"/>
+  <rect class="bar-green" x="66" y="550" width="110" height="34" rx="8"/>
+
+  <line class="rule" x1="66" y1="650" x2="1134" y2="650"/>
+  <text class="foot" x="66" y="698">每组 3 轮取中位数 · Host 组含批量客户端 · 节省 89.7%</text>
+</svg>
