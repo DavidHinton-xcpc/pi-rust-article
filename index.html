@@ -76,20 +76,22 @@
 <p><b>① 终端 TUI，<code>rpi</code></b>（主入口）</p>
 <p>终端交互界面。安装后，在终端中输入 <code>rpi</code> 即可唤起。</p>
 <p>官方建议再装一个 <code>rpi install rpi-tui</code> 扩展。这是 rpi-extension 仓库发布的<b>独立终端前端扩展</b>，作为原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的<b>内置原生 TUI</b> 已停止更新，之后会移除，但可用 <code>--native-tui</code> 临时指定启用。</p>
-<p><img src="img/rpi-interactive.png" alt="rpi 交互 TUI"></p>
-<p class="cap">rpi 交互 TUI。复用仓库 README 中的 <code>docs/images/rpi-interactive.png</code>。</p>
+<p><img src="img/rpi-interactive.png" alt="rpi-tui 欢迎页"></p>
+<p class="cap">rpi-tui 扩展的欢迎页（v0.24.4，rpi 1.4.0）。</p>
 <p><b>② 桌面 GUI，WorkrPi</b></p>
 <p>桌面界面用 GPUI（Zed 编辑器团队的框架）绘制项目树、对话和 Git 差异，支持 macOS、Windows 和 Linux。就算你觉得 rpi 还不够成熟、不能融入你的工作流，WorkrPi 也能通过 ACP 协议更换后端，支持 Claude、Codex、OpenCode 和 Pi。Android 和 iOS 手机、平板能跨网漫游，远程操控主机继续干活。</p>
 <p>当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。</p>
-<p><img src="img/phone-517715a7d3.png" alt="手机跨网漫游"></p>
-<p class="cap">手机经「工作协同」漫游连回电脑。</p>
+<p><img src="img/phone-517715a7d3.png" alt="手机端跟进任务"></p>
+<p class="cap">手机端跟进任务，展开工具记录。</p>
 <p><img src="img/rpi-work-desktop.png" alt="WorkrPi 桌面"></p>
-<p class="cap">WorkrPi 桌面，对话和 Git 差异并排。</p>
+<p class="cap">WorkrPi 桌面：侧边栏、对话和 Git 差异（v0.1.71，深色主题）。</p>
 <p><b>③ 浏览器，<code>rpi-web</code></b></p>
 <p>这是一个浏览器工作区，用户可以按项目管理会话，查看回复、工具卡片、文件和 Diff。如前文所说，真正读写文件、执行命令、调用模型的是服务端的 rpi，浏览器只负责显示和交互，是一个轻量的前端。作为一个薄前端，它提供了必要的 GUI 体验。与原生 CLI 相比，会话仍使用同一个 <code>rpi --mode rpc</code> 子进程；额外开销主要是宿主里的 HTTP/SSE 服务和一个浏览器页面，没有独立的 Node 前端进程。但这是值得的。</p>
 <p>除了 UI 界面的升级，Web 应用也更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。</p>
 <p><img src="img/rpi-web.png" alt="rpi-web 浏览器工作区"></p>
 <p class="cap">rpi-web 浏览器工作区。</p>
+<p><img src="img/rpi-web-mobile.png" alt="rpi-web 手机端"></p>
+<p class="cap">rpi-web 手机端。</p>
 <p><img src="img/shells.svg" alt="六扇门，一个后台"></p>
 <p class="cap">同一个后台撑起所有入口。执行在节点上，壳只管显示和交互。</p>
 <p><b>④ 远程模式，server / client</b></p>

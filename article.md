@@ -57,9 +57,9 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 官方建议再装一个 `rpi install rpi-tui` 扩展。这是 rpi-extension 仓库发布的**独立终端前端扩展**，作为原生 RPC 前端运行，目前更新活跃；宿主自带、写在 rpi-cli 里的**内置原生 TUI** 已停止更新，之后会移除，但可用 `--native-tui` 临时指定启用。
 
-![rpi 交互 TUI](img/rpi-interactive.png)
+![rpi-tui 欢迎页](img/rpi-interactive.png)
 
-*rpi 交互 TUI。复用仓库 README 中的 `docs/images/rpi-interactive.png`。*
+*rpi-tui 扩展的欢迎页（v0.24.4，rpi 1.4.0）。*
 
 **② 桌面 GUI，WorkrPi**
 
@@ -67,13 +67,13 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。
 
-![手机跨网漫游](img/phone-517715a7d3.png)
+![手机端跟进任务](img/phone-517715a7d3.png)
 
-*手机经「工作协同」漫游连回电脑。*
+*手机端跟进任务，展开工具记录。*
 
 ![WorkrPi 桌面](img/rpi-work-desktop.png)
 
-*WorkrPi 桌面，对话和 Git 差异并排。*
+*WorkrPi 桌面：侧边栏、对话和 Git 差异（v0.1.71，深色主题）。*
 
 **③ 浏览器，`rpi-web`**
 
@@ -84,6 +84,10 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 ![rpi-web 浏览器工作区](img/rpi-web.png)
 
 *rpi-web 浏览器工作区。*
+
+![rpi-web 手机端](img/rpi-web-mobile.png)
+
+*rpi-web 手机端。*
 
 ![六扇门，一个后台](img/shells.svg)
 

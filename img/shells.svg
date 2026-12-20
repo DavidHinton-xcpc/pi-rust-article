@@ -1,44 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380" font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
     </marker>
   </defs>
   <style>
-    .box { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
-    .core { fill:#eff6ff; stroke:#3b82f6; stroke-width:2.5; }
-    .lbl { font-size:14px; fill:#1e293b; }
-    .sub { font-size:11.5px; fill:#64748b; }
-    .link { stroke:#666; stroke-width:1.6; fill:none; marker-end:url(#arr); }
-    .tag { font-size:11.5px; fill:#b45309; font-weight:600; }
+    .node { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
+    .core { fill:#eff6ff; stroke:#3b82f6; stroke-width:2; }
+    .name { font-size:14px; font-weight:600; fill:#0f172a; }
+    .sub { font-size:11px; fill:#64748b; }
+    .e { stroke:#64748b; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
   </style>
 
-  <!-- core -->
-  <rect class="box core" x="280" y="150" width="140" height="60" rx="12"/>
-  <text class="lbl" x="298" y="176">rpi 运行时</text>
-  <text class="sub" x="298" y="196">同一份核心</text>
+  <!-- one core -->
+  <rect class="core node" x="290" y="168" width="200" height="64" rx="12"/>
+  <text class="name" x="390" y="196" text-anchor="middle">rpi 核心</text>
+  <text class="sub" x="390" y="215" text-anchor="middle">同一套运行时</text>
 
-  <!-- shells -->
-  <rect class="box" x="35" y="26" width="240" height="62" rx="10"/>
-  <text class="lbl" x="53" y="50">① 终端 TUI（rpi）</text>
-  <text class="sub" x="53" y="68">前端扩展 rpi-tui / 内置原生 TUI（停更）</text>
+  <!-- six entry points -->
+  <rect class="node" x="30" y="26" width="210" height="54" rx="10"/>
+  <text class="name" x="48" y="48">① 终端 TUI</text>
+  <text class="sub" x="48" y="65">rpi-tui 扩展</text>
 
-  <rect class="box" x="425" y="26" width="240" height="62" rx="10"/>
-  <text class="lbl" x="443" y="50">② 桌面 GUI</text>
-  <text class="sub" x="443" y="68">WorkrPi（Rust + GPUI）</text>
+  <rect class="node" x="285" y="26" width="210" height="54" rx="10"/>
+  <text class="name" x="303" y="48">② 桌面 GUI</text>
+  <text class="sub" x="303" y="65">WorkrPi</text>
 
-  <rect class="box" x="35" y="276" width="240" height="56" rx="10"/>
-  <text class="lbl" x="53" y="300">③ 浏览器</text>
-  <text class="sub" x="53" y="318">rpi-web 工作区</text>
+  <rect class="node" x="540" y="26" width="210" height="54" rx="10"/>
+  <text class="name" x="558" y="48">③ 浏览器</text>
+  <text class="sub" x="558" y="65">rpi-web</text>
 
-  <rect class="box" x="425" y="276" width="240" height="56" rx="10"/>
-  <text class="lbl" x="443" y="300">④⑤⑥ 更多门</text>
-  <text class="sub" x="443" y="318">远程 / MCP / 嵌入 SDK</text>
+  <rect class="node" x="30" y="320" width="210" height="54" rx="10"/>
+  <text class="name" x="48" y="342">④ 远程模式</text>
+  <text class="sub" x="48" y="359">server / client</text>
 
-  <path class="link" d="M240,90 C240,118 260,128 282,150"/>
-  <path class="link" d="M460,90 C460,118 440,128 418,150"/>
-  <path class="link" d="M240,274 C240,246 260,236 282,212"/>
-  <path class="link" d="M460,274 C460,246 440,236 418,212"/>
+  <rect class="node" x="285" y="320" width="210" height="54" rx="10"/>
+  <text class="name" x="303" y="342">⑤ MCP 服务器</text>
+  <text class="sub" x="303" y="359">rpi --mcp</text>
 
-  <text class="tag" x="35" y="362">同一个发动机，六扇门。执行永远在节点上，壳只显示与交互（2026-12-20 核对）。</text>
+  <rect class="node" x="540" y="320" width="210" height="54" rx="10"/>
+  <text class="name" x="558" y="342">⑥ 嵌入 SDK</text>
+  <text class="sub" x="558" y="359">rpi-agent + rpi-ai</text>
+
+  <!-- arrows into core -->
+  <path class="e" d="M150,80 L320,166"/>
+  <path class="e" d="M390,80 L390,166"/>
+  <path class="e" d="M630,80 L460,166"/>
+  <path class="e" d="M150,320 L320,234"/>
+  <path class="e" d="M390,320 L390,234"/>
+  <path class="e" d="M630,320 L460,234"/>
 </svg>

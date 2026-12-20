@@ -1,96 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500" font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="450" viewBox="0 0 940 450" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
     </marker>
   </defs>
   <style>
-    .box { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
-    .core { fill:#eff6ff; stroke:#3b82f6; stroke-width:2.5; }
-    .lbl { font-size:14px; fill:#1e293b; }
+    .node { fill:#f8fafc; stroke:#94a3b8; stroke-width:1.5; }
+    .core { fill:#eff6ff; stroke:#3b82f6; stroke-width:2; }
+    .name { font-size:14px; font-weight:600; fill:#0f172a; }
     .sub { font-size:10.5px; fill:#64748b; }
-    .link { stroke:#666; stroke-width:1.6; fill:none; marker-end:url(#arr); }
-    .tag { font-size:11px; fill:#b45309; font-weight:600; }
+    .e { stroke:#64748b; stroke-width:1.7; fill:none; marker-end:url(#arrow); }
   </style>
 
-  <!-- cli bar -->
-  <rect class="box" x="20" y="14" width="900" height="50" rx="10"/>
-  <text class="lbl" x="36" y="36">rpi-cli</text>
-  <text class="sub" x="36" y="53">装配命令行；直接依赖其余 9 个产品 crate（不含 rpi-durable，经 harness 间接引入）。</text>
+  <!-- rpi-cli: assembly entry, direct dependencies listed inside the node -->
+  <rect class="node" x="20" y="18" width="900" height="54" rx="10"/>
+  <text class="name" x="38" y="40">rpi-cli</text>
+  <text class="sub" x="38" y="58">装配入口 · 直接依赖 9 个产品 crate：telemetry、ai、runtime、agent、tools、harness、tui、plugin-sdk、extensions</text>
 
-  <!-- row 2 assembly / satellites -->
-  <rect class="box" x="300" y="104" width="210" height="44" rx="8"/>
-  <text class="lbl" x="314" y="124">rpi-extensions</text>
-  <text class="sub" x="314" y="139">插件宿主（依赖 plugin-sdk / ai / agent）</text>
+  <!-- side packages -->
+  <rect class="node" x="40" y="112" width="160" height="52" rx="9"/>
+  <text class="name" x="56" y="134">rpi-plugin-sdk</text>
+  <text class="sub" x="56" y="151">可选 provider feature 依赖 rpi-ai</text>
 
-  <rect class="box" x="70" y="104" width="190" height="44" rx="8"/>
-  <text class="lbl" x="84" y="124">rpi-runtime</text>
-  <text class="sub" x="84" y="139">模型目录 · 凭证 · 执行绑定</text>
+  <rect class="node" x="255" y="112" width="140" height="52" rx="9"/>
+  <text class="name" x="271" y="134">rpi-runtime</text>
+  <text class="sub" x="271" y="151">依赖 rpi-ai</text>
 
-  <rect class="box" x="700" y="104" width="220" height="44" rx="8"/>
-  <text class="lbl" x="714" y="124">rpi-tui（crate）</text>
-  <text class="sub" x="714" y="139">终端 UI 原语；无 rpi 依赖</text>
+  <rect class="node" x="470" y="112" width="175" height="52" rx="9"/>
+  <text class="name" x="486" y="134">rpi-extensions</text>
+  <text class="sub" x="486" y="151">依赖 plugin-sdk / rpi-ai / rpi-agent</text>
 
-  <!-- row 3 main chain -->
-  <rect class="box core" x="20" y="250" width="110" height="50" rx="8"/>
-  <text class="lbl" x="32" y="271">rpi-telemetry</text>
-  <text class="sub" x="32" y="288">span / 事件契约</text>
-
-  <rect class="box core" x="155" y="250" width="88" height="50" rx="8"/>
-  <text class="lbl" x="167" y="271">rpi-ai</text>
-  <text class="sub" x="167" y="288">模型适配</text>
-
-  <rect class="box core" x="268" y="250" width="95" height="50" rx="8"/>
-  <text class="lbl" x="280" y="271">rpi-agent</text>
-  <text class="sub" x="280" y="288">agent 循环</text>
-
-  <rect class="box core" x="388" y="250" width="95" height="50" rx="8"/>
-  <text class="lbl" x="400" y="271">rpi-tools</text>
-  <text class="sub" x="400" y="288">内置工具</text>
-
-  <rect class="box core" x="508" y="250" width="140" height="50" rx="8"/>
-  <text class="lbl" x="520" y="271">rpi-harness</text>
-  <text class="sub" x="520" y="288">会话树 · JSONL</text>
-
-  <rect class="box" x="680" y="250" width="170" height="50" rx="8"/>
-  <text class="lbl" x="694" y="271">rpi-durable</text>
-  <text class="sub" x="694" y="288">检查点校验；无 rpi 依赖</text>
-
-  <rect class="box" x="360" y="360" width="240" height="44" rx="8"/>
-  <text class="lbl" x="374" y="380">rpi-plugin-sdk</text>
-  <text class="sub" x="374" y="395">稳定 C ABI 契约（可选 provider → ai）</text>
+  <rect class="node" x="720" y="112" width="180" height="52" rx="9"/>
+  <text class="name" x="736" y="134">rpi-tui</text>
+  <text class="sub" x="736" y="151">无 rpi 依赖</text>
 
   <!-- main chain -->
-  <path class="link" d="M130,275 L153,275"/>
-  <path class="link" d="M243,275 L266,275"/>
-  <path class="link" d="M363,275 L386,275"/>
-  <path class="link" d="M483,275 L506,275"/>
+  <rect class="node core" x="20" y="240" width="150" height="62" rx="10"/>
+  <text class="name" x="36" y="264">rpi-telemetry</text>
+  <text class="sub" x="36" y="283">telemetry</text>
 
-  <!-- harness -> durable (harness depends on durable; arrow from durable to harness) -->
-  <path class="link" d="M680,275 L650,275"/>
+  <rect class="node core" x="205" y="240" width="110" height="62" rx="10"/>
+  <text class="name" x="221" y="264">rpi-ai</text>
+  <text class="sub" x="221" y="283">providers</text>
 
-  <!-- ai -> runtime -->
-  <path class="link" d="M199,248 L199,150"/>
+  <rect class="node core" x="350" y="240" width="125" height="62" rx="10"/>
+  <text class="name" x="366" y="264">rpi-agent</text>
+  <text class="sub" x="366" y="283">agent loop</text>
 
-  <!-- agent -> extensions -->
-  <path class="link" d="M315,248 L315,150"/>
+  <rect class="node core" x="510" y="240" width="115" height="62" rx="10"/>
+  <text class="name" x="526" y="264">rpi-tools</text>
+  <text class="sub" x="526" y="283">tools</text>
 
-  <!-- runtime / extensions / tui -> cli -->
-  <path class="link" d="M165,102 L165,66"/>
-  <path class="link" d="M405,102 L405,66"/>
-  <path class="link" d="M810,102 L810,66"/>
+  <rect class="node core" x="660" y="240" width="160" height="62" rx="10"/>
+  <text class="name" x="676" y="264">rpi-harness</text>
+  <text class="sub" x="676" y="283">session harness</text>
 
-  <!-- harness -> cli around right margin -->
-  <path class="link" d="M648,250 L925,250 L925,46 C925,38 918,40 922,42"/>
+  <!-- durable -->
+  <rect class="node" x="660" y="360" width="160" height="50" rx="9"/>
+  <text class="name" x="676" y="381">rpi-durable</text>
+  <text class="sub" x="676" y="398">依赖 rpi-harness</text>
 
-  <!-- plugin-sdk -> extensions (route through left gap; extension depends on sdk) -->
-  <path class="link" d="M480,360 L480,334 L405,334 L405,150"/>
+  <!-- main chain edges -->
+  <path class="e" d="M170,271 L203,271"/>
+  <path class="e" d="M315,271 L348,271"/>
+  <path class="e" d="M475,271 L508,271"/>
+  <path class="e" d="M625,271 L658,271"/>
 
-  <!-- plugin-sdk -> tools (names-only, dashed) -->
-  <path class="link" d="M500,360 L500,302" stroke-dasharray="4 3"/>
-
-  <text class="tag" x="20" y="430">箭头从被依赖方指向使用方。浅蓝是主链，其余是外围包；图中画 rpi-cli 的主要装配边，完整边见各 crates/*/Cargo.toml（v1.4.0，2026-12-20）。</text>
-  <text class="tag" x="20" y="450">虚线 rpi-plugin-sdk → rpi-tools 仅共享环境变量名，不链接调用；rpi-plugin-sdk 无 rpi 依赖，只有可选 provider feature 才拉 rpi-ai。</text>
-  <text class="tag" x="20" y="470">rpi-tui 既是库 crate（终端 UI 原语），也是 pi-rust/rpi-extension 的独立终端前端扩展名；本图只画 crate，不表示扩展。</text>
-  <text class="tag" x="20" y="490">workspace 另有 4 个非发布 example 成员（examples/minimal、tools、tui、plugin-stub），不计入 11 个产品 crate。</text>
+  <!-- side dependencies into main chain -->
+  <path class="e" d="M140,164 L245,238"/>
+  <path class="e" d="M320,164 L290,238"/>
+  <path class="e" d="M500,164 L420,238"/>
+  <path class="e" d="M740,360 L740,304"/>
 </svg>
