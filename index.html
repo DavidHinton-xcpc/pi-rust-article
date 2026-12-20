@@ -47,9 +47,9 @@
 <p>rich。rpi使用应用二进制接口(ABI)实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4、桌面插件 2、Agent Package 2），官方开发和社区贡献都有，dev氛围浓厚（官网实时接口 <code>/api/packages</code>，2026-12-20 查询；仓库 <code>catalog/packages.json</code> 是更严格的官方预编译目录，36 条）。</p>
 <p>reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上面搭了一个命令行程序。所以它有两种用法。一是你直接在终端里敲 <code>rpi</code>，把它当现成的cli agent去用，或者通过扩展rpi-web、原生桌面端workrpi获得gui体验。二是你把它当一个零件，装进自己写的程序里，在自己的进程里跑一个agent。当然，rpi生态下也有现成的mcp,a2a插件，便利用户在自己的工作流中使用rpi。</p>
 <h2>二，生态</h2>
-<h3>官方六仓，社区若干</h3>
+<h3>官方七仓，社区若干</h3>
 <p><b>官方</b></p>
-<p>简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。official org 下另有 <code>pi-rust/rpi-docs</code>，2026-12-18 从空仓起步，现已建成 VitePress 文档站（中英双语，含扩展、Package、Skill、桌面插件等文档）；下表为有实际内容的六个官方仓。</p>
+<p>简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。official org 下共七个有实际内容的仓库，其中 <code>pi-rust/rpi-docs</code> 2026-12-18 从空仓起步，现已建成 VitePress 文档站（中英双语，含扩展、Package、Skill、桌面插件等文档）。</p>
 <table>
 <tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
 <tr><td><b>bigfish1913/pi-rust</b>（429★，2026-12-20）</td><td>官方</td><td>运行时本体，11 个 crate，单一版本号。rpi 命令、SDK、插件 ABI</td></tr>
@@ -58,6 +58,7 @@
 <tr><td><b>pi-rust/rpi-work</b>（WorkrPi，22★）</td><td>官方</td><td>桌面 GUI（Rust + GPUI）和手机端（Flutter：Android / iOS）</td></tr>
 <tr><td><b>pi-rust/rpi-skills</b></td><td>官方</td><td>技能仓，按 rpi、rust、writing、blogs 分域发布</td></tr>
 <tr><td><b>pi-rust/rpi-plugins</b></td><td>官方</td><td>WorkrPi 桌面插件仓，如 review-workbench、定时任务</td></tr>
+<tr><td><b>pi-rust/rpi-docs</b></td><td>官方</td><td>文档站（VitePress，中英双语）：扩展、Package、Skill、桌面插件等文档</td></tr>
 </table>
 <p><b>社区</b></p>
 <p>社区扩展不在官方 org 里。官方扩展仓的 README 写得很明白，扩展可以留在自己的 GitHub 仓库。catalog 收录不要求把源码搬进官方 workspace。并且，社区仓库要先过官方审核才能被收录，以期保障扩展的安全性和可靠性。下表为部分社区扩展或rpi相关应用仓库，由个人维护。</p>
@@ -142,7 +143,8 @@
 <h3>贡献概览</h3>
 <p>建仓以来，主仓对社区 issue 和 PR 的回应与合并速度是可查的：截至 2026-12-20 抓取全量记录统计如下。</p>
 <p>到 2026-12-20 03:31 UTC 查询，主仓自 2026-08-15 创建，429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。</p>
-<p>项目不是一个人撑起来的：GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等，后面还有只提过一两个 PR 的朋友。</p><p>GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：issue 关闭 106 个（90.6%，中位 15.8 小时）；PR 已合并 527 个（中位 1.7 小时，其中 482 个在 24 小时内合并）。</p>
+<p>项目不是一个人撑起来的：GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等，后面还有只提过一两个 PR 的朋友。</p>
+<p>GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：issue 关闭 106 个（90.6%，中位 15.8 小时）；PR 已合并 527 个（中位 1.7 小时，其中 482 个在 24 小时内合并）。</p>
 <p>这些贡献分布在各个层面。xiaozou-second 主要修安装脚本、Host socket 路径、扩展目录警告和 TUI 输出清理；giovannirandykusuma 做了 RPC 的 <code>requireActive</code> 语义、按模型开启 Responses reasoning summaries，以及 CLI/TUI 测试；zji996 盯着 TUI 的排版、Markdown 标题和表格、help 与快捷键；yansigit 在 OAuth 刷新、凭据脱敏和插件 OAuth 取消上提了不少修复；robinwlive 给插件 SDK 加了 <code>ReloadModels</code>、<code>StopRound</code> 等能力，还处理了 macOS 原生件重签名；HQZ1111 做了 JSONL 行级存储和分页读取等存储层改进；gqf2008 修 Anthropic 工具 schema、工具结果相邻性和补全、provider 热切换；DavidHinton-xcpc 则长期在 TUI 主题、欢迎页、窗口恢复和各种细节上提交。这里只列了一部分，完整名单在 GitHub 的<a href="https://github.com/bigfish1913/pi-rust/graphs/contributors">贡献者页面</a>和每个 release 的说明里都能看到。其他仓库，尤其是扩展仓库和社区个人维护的仓库并没有一一陈列；社群反馈和提issue的贡献者也没能逐位列出。在此，感谢所有参与贡献的开发者的支持。</p>
 <h3>贡献规则</h3>
 <p>贡献规则都写在仓库的 <a href="https://github.com/bigfish1913/pi-rust/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> 里，几条重要的：</p>

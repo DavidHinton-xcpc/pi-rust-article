@@ -16,11 +16,11 @@ reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上�
 
 ## 二，生态
 
-### 官方六仓，社区若干
+### 官方七仓，社区若干
 
 **官方**
 
-简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。official org 下另有 `pi-rust/rpi-docs`，2026-12-18 从空仓起步，现已建成 VitePress 文档站（中英双语，含扩展、Package、Skill、桌面插件等文档）；下表为有实际内容的六个官方仓。
+简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。official org 下共七个有实际内容的仓库，其中 `pi-rust/rpi-docs` 2026-12-18 从空仓起步，现已建成 VitePress 文档站（中英双语，含扩展、Package、Skill、桌面插件等文档）。
 
 | 仓库 | 谁维护 | 角色 |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上�
 | **pi-rust/rpi-work**（WorkrPi，22★） | 官方 | 桌面 GUI（Rust + GPUI）和手机端（Flutter：Android / iOS） |
 | **pi-rust/rpi-skills** | 官方 | 技能仓，按 rpi、rust、writing、blogs 分域发布 |
 | **pi-rust/rpi-plugins** | 官方 | WorkrPi 桌面插件仓，如 review-workbench、定时任务 |
+| **pi-rust/rpi-docs** | 官方 | 文档站（VitePress，中英双语）：扩展、Package、Skill、桌面插件等文档 |
 
 **社区**
 
