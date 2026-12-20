@@ -8,11 +8,11 @@ rpi是一个rust原生的高性能编程agent。维护者最早就是把 Pi用Ru
 
 和开源社区的其他agent实现相比，rpi具有3R特性：
 
-rust。使用了高性能的编程语言开发，甚至桌面端也跟进社区前沿，使用GPUI实现。
+- rust。使用了高性能的编程语言开发，甚至桌面端也跟进社区前沿，使用GPUI实现。
 
-rich。rpi使用应用二进制接口(ABI)实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4、桌面插件 2、Agent Package 2），官方开发和社区贡献都有，dev氛围浓厚（官网实时接口 `/api/packages`，2026-12-20 查询；仓库 `catalog/packages.json` 是更严格的官方预编译目录，36 条）。
+- rich。rpi使用应用二进制接口(ABI)实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4、桌面插件 2、Agent Package 2），官方开发和社区贡献都有，dev氛围浓厚（官网实时接口 `/api/packages`，2026-12-20 查询；仓库 `catalog/packages.json` 是更严格的官方预编译目录，36 条）。
 
-reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上面搭了一个命令行程序。所以它有两种用法。一是你直接在终端里敲 `rpi`，把它当现成的cli agent去用，或者通过扩展rpi-web、原生桌面端workrpi获得gui体验。二是你把它当一个零件，装进自己写的程序里，在自己的进程里跑一个agent。当然，rpi生态下也有现成的mcp,a2a插件，便利用户在自己的工作流中使用rpi。
+- reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上面搭了一个命令行程序。所以它有两种用法。一是你直接在终端里敲 `rpi`，把它当现成的cli agent去用，或者通过扩展rpi-web、原生桌面端workrpi获得gui体验。二是你把它当一个零件，装进自己写的程序里，在自己的进程里跑一个agent。当然，rpi生态下也有现成的mcp,a2a插件，便利用户在自己的工作流中使用rpi。
 
 ## 二，生态
 
@@ -20,7 +20,7 @@ reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上�
 
 **官方**
 
-简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。official org 下共七个有实际内容的仓库，其中 `pi-rust/rpi-docs` 2026-12-18 从空仓起步，现已建成 VitePress 文档站（中英双语，含扩展、Package、Skill、桌面插件等文档）。
+简言之，主仓pi-rust出模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。
 
 | 仓库 | 谁维护 | 角色 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上�
 
 **社区**
 
-社区扩展不在官方 org 里。官方扩展仓的 README 写得很明白，扩展可以留在自己的 GitHub 仓库。catalog 收录不要求把源码搬进官方 workspace。并且，社区仓库要先过官方审核才能被收录，以期保障扩展的安全性和可靠性。下表为部分社区扩展或rpi相关应用仓库，由个人维护。
+社区扩展不在官方 org 里。根据官方扩展仓的 README，扩展可以留在自己的 GitHub 仓库。catalog 收录不要求把源码搬进官方 workspace。并且，社区仓库要先过官方审核才能被收录，以期保障扩展的安全性和可靠性。下表为部分社区扩展或rpi相关应用仓库，由个人维护。
 
 | 仓库 | 谁维护 | 角色 |
 | --- | --- | --- |
@@ -63,9 +63,9 @@ reusable。rpi 先是一套 Rust 写的库(library-first)，然后才在库上�
 
 **② 桌面 GUI，WorkrPi**
 
-桌面界面用 GPUI（Zed 编辑器团队的框架）画出项目树、对话和 Git 差异，支持macOS、Windows、Linux。就算你觉得rpi还不够成熟，不能融入你的工作流，workrpi还能经 ACP 协议换后端，Claude、Codex、OpenCode、Pi都支持。Android 手机和平板还能跨网漫游，远程遥控主机继续干活。跨网配对 Android 和 iOS 都已支持（2026-12-13 合入）；iOS 暂未发布公开安装包。
+桌面界面用 GPUI（Zed 编辑器团队的框架）画出项目树、对话和 Git 差异，支持macOS、Windows、Linux。就算你觉得rpi还不够成熟，不能融入你的工作流，workrpi还能经 ACP 协议换后端，Claude、Codex、OpenCode、Pi都支持。Android，iOS手机和平板能跨网漫游，远程遥控主机继续干活。
 
-当前WorkrPi还处于内测阶段，的确还有不少小问题等待解决；但考虑到目前维护者的主要精力放在完善这一rpi的桌面端，而且还有不少社区伙伴参与debug,可以预见的是不久之后，WorkrPi会成为GPUI版图中的杰出产品。
+当前WorkrPi还处于内测阶段，的确还有不少小问题等待解决；但考虑到目前维护者的主要精力放在完善这一rpi的桌面端，而且还有不少社区伙伴参与debug,可以预见的是，不久之后，WorkrPi会成为GPUI版图中的杰出产品。
 
 ![手机跨网漫游](img/phone-517715a7d3.png)
 
@@ -112,7 +112,7 @@ agent 的循环本身就是个库，引 `rpi-agent` 加 `rpi-ai` 两个 crate，
 
 rpi的插件系统与pi的类似，为agent提供现成的增量功能模块，比如子代理，todo,ask_user等等。它和 rpi 之间靠一份固定的接口对接（详见下一节）。插件除了挂工具，还能挂模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。
 
-当然，以上描述是针对原生tui的。近期维护者将tui独立出来变成扩展，并且rpi-web和workrpi不断完善，可用性大幅提升，使得插件开发的复杂度和维护成本上升。后续我们会对扩展进行分类，标注出其适配哪些场景（tui,rpi-web,desktop或者都支持），便于用户选用和开发者贡献。
+当然，以上描述是针对原生tui的。近期维护者已将tui独立出来变成扩展。同时，rpi-web和workrpi不断完善，可用性大幅提升。因此，部分插件开发的复杂度和维护成本上升。譬如ui设计，原先只要考虑一个平台（tui）现在要考虑三个平台。后续我们会对扩展进行分类，标注出其适配哪些场景（tui,rpi-web,desktop或者都支持），便于用户选用和开发者贡献。
 
 ## 三，技术实现
 
@@ -181,29 +181,37 @@ rpi的插件系统与pi的类似，为agent提供现成的增量功能模块，�
 
 ### 贡献概览
 
-建仓以来，主仓对社区 issue 和 PR 的回应与合并速度是可查的：截至 2026-12-20 抓取全量记录统计如下。
+项目成立以来，我们始终积极回应社区的建议和贡献：
 
-到 2026-12-20 03:31 UTC 查询，主仓自 2026-08-15 创建，429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。
+截至2026-12-20 03:31 UTC，主仓自 2026-08-15 创建，429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。
 
-项目不是一个人撑起来的：GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等，后面还有只提过一两个 PR 的朋友。
+项目不是一个人撑起来的。GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等，后面还有只提过一两个 PR 的朋友。
 
 GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：issue 关闭 106 个（90.6%，中位 15.8 小时）；PR 已合并 527 个（中位 1.7 小时，其中 482 个在 24 小时内合并）。
 
-这些贡献分布在各个层面。xiaozou-second 主要修安装脚本、Host socket 路径、扩展目录警告和 TUI 输出清理；giovannirandykusuma 做了 RPC 的 `requireActive` 语义、按模型开启 Responses reasoning summaries，以及 CLI/TUI 测试；zji996 盯着 TUI 的排版、Markdown 标题和表格、help 与快捷键；yansigit 在 OAuth 刷新、凭据脱敏和插件 OAuth 取消上提了不少修复；robinwlive 给插件 SDK 加了 `ReloadModels`、`StopRound` 等能力，还处理了 macOS 原生件重签名；HQZ1111 做了 JSONL 行级存储和分页读取等存储层改进；gqf2008 修 Anthropic 工具 schema、工具结果相邻性和补全、provider 热切换；DavidHinton-xcpc 则长期在 TUI 主题、欢迎页、窗口恢复和各种细节上提交。这里只列了一部分，完整名单在 GitHub 的[贡献者页面](https://github.com/bigfish1913/pi-rust/graphs/contributors)和每个 release 的说明里都能看到。其他仓库，尤其是扩展仓库和社区个人维护的仓库并没有一一陈列；社群反馈和提issue的贡献者也没能逐位列出。在此，感谢所有参与贡献的开发者的支持。
+这些贡献分布在各个层面。xiaozou-second 主要修安装脚本、Host socket 路径、扩展目录警告和 TUI 输出清理；giovannirandykusuma 做了 RPC 的 `requireActive` 语义、按模型开启 Responses reasoning summaries，以及 CLI/TUI 测试；zji996 盯着 TUI 的排版、Markdown 标题和表格、help 与快捷键；yansigit 在 OAuth 刷新、凭据脱敏和插件 OAuth 取消上提了不少修复；robinwlive 给插件 SDK 加了 `ReloadModels`、`StopRound` 等能力，还处理了 macOS 原生件重签名；HQZ1111 做了 JSONL 行级存储和分页读取等存储层改进；gqf2008 修 Anthropic 工具 schema、工具结果相邻性和补全、provider 热切换；DavidHinton-xcpc 则长期在 TUI 主题、欢迎页、窗口恢复和各种细节上提交。这里只列了一部分，完整名单在 GitHub 的[贡献者页面](https://github.com/bigfish1913/pi-rust/graphs/contributors)和每个 release 的说明里都能看到。
+
+其他仓库，尤其是扩展仓库和社区个人维护的仓库并没有一一陈列；社群反馈和提issue的贡献者也没能逐位列出。在此，感谢所有参与贡献的开发者的支持。
 
 ### 贡献规则
 
 贡献规则都写在仓库的 [CONTRIBUTING.md](https://github.com/bigfish1913/pi-rust/blob/main/CONTRIBUTING.md) 里，几条重要的：
 
 - **先有 issue，再有 PR。** 每个 PR 必须引用一个已有的 issue（例如 `Closes #123`），CI 的 `Require linked issue` 检查会卡；文档和错别字清理也一样，维护者本人的 PR 和自动化 release PR 除外。
+
 - **从 `main` 切分支，一次只做一件事。** 按 PR 模板填清楚改了哪些 crate、怎么验证。
+
 - **本地跑过门禁再提。** 格式化用 `cargo fmt --all -- --check`；CI 在 Linux 和 Windows 上跑 `cargo check --workspace --all-targets --locked`，`cargo test --workspace --locked` 只在 Linux 跑；并开启 `-D warnings`（rustdoc 警告也拒）；最低支持 Rust 1.88，CI 会用 1.88.0 额外检查。测试套件全离线，用 `faux` provider，不需要 API key，也不允许把依赖真实网络的测试塞进默认路径。
+
 - **提交信息用 Conventional Commits。** 例如 `feat(cli): ...`、`fix(tui): ...`，中英文都行，祈使句，标题控制在 72 字符以内。
+
 - **公共 API 和 ABI 守规矩。** 公共 API 在 minor 版本内只做增量，破坏性改动要升版本并写 CHANGELOG；新行为必须带测试，优先用内存执行环境和 `faux` provider。改 `rpi-plugin-sdk` 的插件 ABI 要在 PR 描述里写清版本协商方案；改 `rpi-harness` 的会话持久化要说明崩溃恢复行为。
+
 - **版本由维护者发。** 普通 PR 不改版本号，发布走 Actions → CI 的 `prepare_release`。安全漏洞不要开公开 issue，按 `SECURITY.md` 的私密流程报告。
+
 - **扩展不一定搬进官方仓。** 扩展可以留在自己的 GitHub 仓库，到官方扩展目录页面选择 Get listed 提交；社区仓库进入审核队列，自动通过和官方标记只留给官方仓库。想直接贡献官方扩展，就去 `pi-rust/rpi-extension`。
 
-如果你在使用中发现了bugs,或者产生了好的idea,欢迎提issue或在社群社区反馈。如果愿意，也欢迎能提pr。你的每次贡献我们都以诚相待。
+如果你在使用中发现了bugs,或者产生了好的idea,欢迎提issue或在社群社区反馈。如果愿意，也欢迎提pr。你的每次贡献我们都以诚相待。
 
 ## 五，结尾
 
@@ -217,4 +225,4 @@ curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/in
 
 装完在项目目录里敲 `rpi` 就能进交互界面。想用官方推荐的终端前端，先运行 `rpi install rpi-tui`；第一次用把模型 key 放进环境变量（比如 `ANTHROPIC_API_KEY`），或者按 [README](https://github.com/bigfish1913/pi-rust#readme) 的说明在 `~/.rpi/agent/models.json` 配一个 OpenAI 兼容网关。Windows 的 PowerShell 一行命令、npm（`npm install -g @bigfishnpm/rpi`）、`cargo install rpi-cli`、Homebrew 和 Scoop 的装法都在 README 的 Install 一节。
 
-最后，谢谢 Mario Zechner 和 Pi 的贡献者们打下的起点，也谢谢每一位给 rpi 提过 PR、报过 bug、写过文档、在群里回答问题、在 WorkrPi 内测里帮忙 debug 的朋友。是这些代码、issue 和讨论让一个 8 月才开的仓库走到今天。rpi 还年轻，插件 ABI、桌面端、文档和扩展生态都有大量可以做的事；不管你是想找一个轻量的编程 agent 自用，还是想用 Rust 写自己的 agent 或插件，都欢迎来仓库看看，点个 star，开一个 issue 或 PR，或者到 README 里的微信群、Telegram 群里打个招呼，在rpi项目。期待在社区里见到你。
+最后，谢谢 Mario Zechner 和 Pi 的贡献者们打下的起点，也谢谢每一位给 rpi 提过 PR、报过 bug、写过文档、在群里回答问题、在 WorkrPi 内测里帮忙 debug 的朋友。是这些代码、issue 和讨论让一个 8 月才开的仓库走到今天。rpi 还年轻，没有形成一个无法撼动的大ego,插件 ABI、桌面端、文档和扩展生态都有大量可以做的事；不管你是想找一个轻量的编程 agent 自用，还是想用 Rust 写自己的 agent 或插件，都欢迎来仓库看看，点个 star，开一个 issue 或 PR，或者到 README 里的微信群、Telegram 群里打个招呼。期待在社区里见到你。
