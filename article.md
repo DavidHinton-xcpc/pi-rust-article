@@ -71,9 +71,9 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。
 
-![WorkrPi 手机端演示](img/workrpi-mobile.gif)
+![WorkrPi 手机端演示](img/workrpi-mobile-poster.png)
 
-*WorkrPi 手机端：扫码绑定、手机确认、局域网互联与跨网漫游（v0.1.71 官方界面演示）。*
+*WorkrPi 手机端演示封面：扫码绑定、手机确认、局域网互联与跨网漫游（网页中可播放动画；v0.1.71 官方界面演示）。*
 
 ![WorkrPi 桌面](img/rpi-work-desktop.png)
 
@@ -89,9 +89,9 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 *rpi-web 浏览器工作区（最新前端）。*
 
-![rpi-web 手机端](img/rpi-web-mobile.gif)
+![rpi-web 手机端](img/rpi-web-mobile-poster.png)
 
-*rpi-web 手机端：展开工具记录与 Diff（最新前端，780×1688 动图）。*
+*rpi-web 手机端演示封面：展开工具记录与 Diff（网页中可播放动画；最新前端，780×1688）。*
 
 **④ 远程模式，server / client**
 

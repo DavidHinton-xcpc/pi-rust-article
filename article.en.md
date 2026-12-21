@@ -71,9 +71,9 @@ The desktop interface uses GPUI (the framework from the Zed editor team) to draw
 
 WorkrPi is still in beta and does have a number of small issues waiting to be resolved; however, the maintainers are currently focusing mainly on improving rpi's desktop client, and many community partners are helping with debugging. It is therefore reasonable to expect that WorkrPi will become an outstanding product in the GPUI landscape before long.
 
-![WorkrPi mobile demo](img/workrpi-mobile.gif)
+![WorkrPi mobile demo](img/workrpi-mobile-poster.png)
 
-*WorkrPi on mobile: scan-to-pair, phone confirmation, LAN interconnection, and cross-network roaming (official interface demo, v0.1.71).*
+*WorkrPi on mobile demo poster: scan-to-pair, phone confirmation, LAN interconnection, and cross-network roaming (playable animation on the web page; official interface demo, v0.1.71).*
 
 ![WorkrPi desktop](img/rpi-work-desktop.png)
 
@@ -89,9 +89,9 @@ In addition to UI improvements, the web app also makes cross-device collaboratio
 
 *rpi-web browser workspace (latest frontend).*
 
-![rpi-web on mobile](img/rpi-web-mobile.gif)
+![rpi-web on mobile](img/rpi-web-mobile-poster.png)
 
-*rpi-web on mobile: expanding tool records and a diff (latest frontend, 780×1688 animation).*
+*rpi-web on mobile demo poster: expanding tool records and a diff (playable animation on the web page; latest frontend, 780×1688).*
 
 **④ Remote mode, server / client**
 

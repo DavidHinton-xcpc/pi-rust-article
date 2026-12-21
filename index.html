@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
          font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -14,11 +16,15 @@
   .src:hover { background: #fff3c4; }
   .ref { color: #2563eb; font-weight: 600; font-size: .75em; cursor: pointer; }
   .ref:hover { text-decoration: underline; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .table-wrap table { min-width: 36rem; }
   table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
   th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; vertical-align: top; }
   th { background: #f5f5f5; }
   code { background: #f0f0f0; padding: .05rem .3rem; border-radius: 3px;
          font-family: ui-monospace, monospace; font-size: .88em; }
+  pre { background: #f0f0f0; padding: .6rem .8rem; border-radius: 6px; overflow-x: auto; max-width: 100%; }
+  pre code { white-space: pre; }
   .meta { color: #666; font-size: .85rem; }
   img { max-width: 100%; border-radius: 6px; border: 1px solid #ddd; display: block; margin: .6rem 0; }
   img.mobile-shot { width: min(100%, 360px); margin: .6rem auto; }
@@ -26,19 +32,34 @@
   ol.foot { font-size: .82rem; color: #444; }
   ol.foot li { margin-bottom: .35rem; }
   ol.foot a { color: #2563eb; }
-  #srcpop { display: none; position: fixed; z-index: 99; max-width: 26rem;
+  .srcpop { display: none; position: fixed; z-index: 99; max-width: 26rem;
     background: #fff; border: 1px solid #999; border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: .8rem 1rem;
     font-size: .88rem; line-height: 1.6; }
-  #srcpop .pop-close { float: right; cursor: pointer; color: #888; margin-left: .5rem; }
-  #srcpop .pop-title { font-weight: 600; color: #333; margin-bottom: .3rem; }
-  #srcpop .pop-quote { border-left: 3px solid #93c5fd; padding: .4rem .6rem;
+  .srcpop .pop-close { float: right; cursor: pointer; color: #888; margin-left: .5rem; }
+  .srcpop .pop-title { font-weight: 600; color: #333; margin-bottom: .3rem; }
+  .srcpop .pop-quote { border-left: 3px solid #93c5fd; padding: .4rem .6rem;
     color: #444; margin: .4rem 0; background: #f8fafc; white-space: pre-wrap; }
-  #srcpop .pop-link a { word-break: break-all; color: #2563eb; }
+  .srcpop .pop-link a { word-break: break-all; color: #2563eb; }
+
+  .lang-switch { display: flex; gap: .35rem; justify-content: flex-end; margin: -1rem 0 1rem; font-size: .82rem; }
+  .lang-switch button { border: 1px solid #bbb; background: #fff; color: #333; border-radius: 999px; padding: .25rem .7rem; cursor: pointer; font: inherit; }
+  .lang-switch button[aria-pressed="true"] { background: #172A26; border-color: #172A26; color: #fff; }
+  .lang-section[hidden] { display: none; }
+  .lazy-video { position: relative; }
+  .lazy-video video { max-width: 100%; border-radius: 6px; border: 1px solid #ddd; display: block; margin: .6rem 0; }
+  .lazy-video.mobile-shot video { width: min(100%, 360px); margin: .6rem auto; }
+  .lazy-video .play-hint { position: absolute; right: .8rem; bottom: 1.5rem; background: rgba(0,0,0,.6); color: #fff; border-radius: 999px; padding: .15rem .55rem; font-size: .72rem; pointer-events: none; }
 </style>
 <title>rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent</title>
 </head>
 <body>
+<div class="lang-switch" role="group" aria-label="Language / 语言">
+  <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+  <button type="button" data-lang="en" aria-pressed="false">English</button>
+</div>
+<section id="lang-zh" class="lang-section" data-lang="zh" hidden>
+
 <h1>rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent</h1>
 <p class="lede meta">大家好，这是 bigfish1913/pi-rust 项目在 Reddit 上的第一个帖子，也可以说是本项目的里程碑。本篇将全面介绍 pi-rust（rpi）的生态及技术实现。如果你对项目不了解，相信这篇帖子会对你有所帮助。</p>
 <h2>一、简介</h2>
@@ -51,7 +72,7 @@
 <h3>官方七仓，社区若干</h3>
 <p><b>官方</b></p>
 <p>简言之，主仓 pi-rust 提供模型调用、工具执行和会话等核心能力，其他仓库探索不同的实现形式和增量补充。</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
 <tr><td><b>bigfish1913/pi-rust</b>（429★，2026-12-20）</td><td>官方</td><td>运行时本体，11 个 crate，单一版本号。rpi 命令、SDK、插件 ABI</td></tr>
 <tr><td><b>pi-rust/rpi-extension</b></td><td>官方</td><td>官方扩展源码仓，当前扩展目录（catalog）也在这里</td></tr>
@@ -60,10 +81,10 @@
 <tr><td><b>pi-rust/rpi-skills</b></td><td>官方</td><td>技能仓，按 rpi、rust、writing、blogs 分域发布</td></tr>
 <tr><td><b>pi-rust/rpi-plugins</b></td><td>官方</td><td>WorkrPi 桌面插件仓，如 review-workbench、定时任务</td></tr>
 <tr><td><b>pi-rust/rpi-docs</b></td><td>官方</td><td>文档站（VitePress，中英双语）：扩展、Package、Skill、桌面插件等文档</td></tr>
-</table>
+</table></div>
 <p><b>社区</b></p>
 <p>社区扩展不在官方 org 里。根据官方扩展仓的 README，扩展可以留在自己的 GitHub 仓库，catalog 收录不要求把源码搬进官方 workspace。此外，社区仓库要先通过官方审核才能被收录，以保障扩展的安全性和可靠性。下表列出部分社区扩展或 rpi 相关应用仓库，均由个人维护。</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>仓库</th><th>谁维护</th><th>角色</th></tr>
 <tr><td><b>DavidHinton-xcpc/WebrPi</b></td><td>社区个人</td><td>Android WebView 壳，给 rpi-web 当手机 App（不是独立的原生聊天前端，只是便利远程遥控）</td></tr>
 <tr><td><b>sternelee/rpi-computer-use</b>、<b>rpi-swarm</b>、<b>rpi-webui</b></td><td>社区个人</td><td>桌面操作、并行 worker、独立 Web 工作区</td></tr>
@@ -71,7 +92,7 @@
 <tr><td><b>jixiuf/rpi-mesh</b>、<b>nsfoxer/rpi-opencode-extras</b>、<b>zyxisme/rpi-tavily</b></td><td>社区个人</td><td>多实例协同、opencode 请求头与套餐用量、Tavily 搜索</td></tr>
 <tr><td><b>morler/rpi-anysearch</b>、<b>rpi-ihaveadhd</b>、<b>rpi-ponytail</b></td><td>社区个人</td><td>联网搜索、ADHD 友好输出规则、最小改动规则（提示词扩展）</td></tr>
 <tr><td><b>AleAndForCode/rpi-nix</b>、<b>Yourstandby/RPiForge</b></td><td>社区个人</td><td>Nix 打包。Rust + Tauri 桌面外壳</td></tr>
-</table>
+</table></div>
 <h3>六个入口，一个核心</h3>
 <p>可以说，六个入口共用一个核心：执行永远在 rpi 宿主上，外面这层壳只负责显示和交互。这与仓库的分工是一致的。</p>
 <p><img src="img/shells.svg" alt="六扇门，一个后台"></p>
@@ -84,7 +105,7 @@
 <p><b>② 桌面 GUI，WorkrPi</b></p>
 <p>桌面界面用 GPUI（Zed 编辑器团队的框架）绘制项目树、对话和 Git 差异，支持 macOS、Windows 和 Linux。就算你觉得 rpi 还不够成熟、不能融入你的工作流，WorkrPi 也能通过 ACP 协议更换后端，支持 Claude、Codex、OpenCode 和 Pi。Android 和 iOS 手机、平板能跨网漫游，远程操控主机继续干活。</p>
 <p>当前 WorkrPi 还处于内测阶段，的确还有不少小问题等待解决；但维护者目前的主要精力放在完善 rpi 的桌面端，而且还有不少社区伙伴参与调试，因此可以预见，不久之后 WorkrPi 会成为 GPUI 版图中的杰出产品。</p>
-<p><img src="img/workrpi-mobile.gif" alt="WorkrPi 手机端演示"></p>
+<p class="lazy-video" data-video="img/workrpi-mobile" data-poster="img/workrpi-mobile-poster.png" data-alt="WorkrPi 手机端演示" data-class=""><img src="img/workrpi-mobile-poster.png" alt="WorkrPi 手机端演示" loading="lazy" decoding="async"></p><noscript><p><a href="img/workrpi-mobile.gif">WorkrPi 手机端演示 GIF</a></p></noscript>
 <p class="cap">WorkrPi 手机端：扫码绑定、手机确认、局域网互联与跨网漫游（v0.1.71 官方界面演示）。</p>
 <p><img src="img/rpi-work-desktop.png" alt="WorkrPi 桌面"></p>
 <p class="cap">WorkrPi 桌面：侧边栏、对话和 Git 差异（v0.1.71，深色主题）。</p>
@@ -93,7 +114,7 @@
 <p>除了 UI 界面的升级，Web 应用也更便于跨端协同。当前的 rpi-web 对手机做了专门适配（触屏键盘、可视视口高度、移动端布局、文件预览等），核心会话、工具卡片、文件与 Diff 都能在手机上使用。项目维护者也在手机端通过 WebrPi 使用 rpi-web，WebrPi 支持保存和切换多个远端 rpi-web 站点。</p>
 <p><img src="img/rpi-web.png" alt="rpi-web 浏览器工作区"></p>
 <p class="cap">rpi-web 浏览器工作区（最新前端）。</p>
-<p><img class="mobile-shot" src="img/rpi-web-mobile.gif" alt="rpi-web 手机端"></p>
+<p class="lazy-video" data-video="img/rpi-web-mobile" data-poster="img/rpi-web-mobile-poster.png" data-alt="rpi-web 手机端" data-class="mobile-shot"><img src="img/rpi-web-mobile-poster.png" alt="rpi-web 手机端" class="mobile-shot" loading="lazy" decoding="async"></p><noscript><p><a href="img/rpi-web-mobile.gif">rpi-web 手机端 GIF</a></p></noscript>
 <p class="cap">rpi-web 手机端：展开工具记录与 Diff（最新前端，780×1688 动图）。</p>
 <p><b>④ 远程模式，server / client</b></p>
 <p>服务端无头运行 agent，启动时打印一个 token，客户端本地不需要携带什么。考虑到 rpi 具有出色的性能表现和极低的内存占用，在面向边缘设备的 Agent 应用场景中，它或许是个好选择。</p>
@@ -122,13 +143,13 @@
 <h3>性能，只看运行时开销</h3>
 <p>下面这组数字来自同一台机器、同一次测试，两边都是 v1.4.0。</p>
 <p>测试条件：Linux x86_64，Intel i5-4210U，4 个逻辑核，Node 24.20.0；rpi 使用 GitHub Release 的 Linux 官方二进制，pi 使用本机 npm 安装的 <code>@earendil-works/pi-coding-agent@1.4.0</code>。两边都在离线模式下运行，每次使用全新的临时配置目录（分别设置 <code>RPI_OFFLINE</code> / <code>RPI_CODING_AGENT_DIR</code> 和 <code>PI_OFFLINE</code> / <code>PI_CODING_AGENT_DIR</code>，不读取真实的 <code>~/.rpi/agent</code> 和机器上的全局扩展），丢弃 2 次预热结果后，取 7 次的中位数；脚本是仓库里的 <code>scripts/bench-vs-pi.mjs</code>。</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>指标</th><th>rpi 1.4.0（Rust）</th><th>pi 1.4.0（TypeScript，Node 24.20.0）</th><th>差距</th></tr>
 <tr><td><code>--version</code> 中位耗时</td><td><b>4.7 ms</b></td><td>390.9 ms</td><td><b>82.7×</b></td></tr>
 <tr><td>冷启动（spawn → <code>get_state</code> 应答）</td><td><b>11.9 ms</b></td><td>490.7 ms</td><td><b>41.3×</b></td></tr>
 <tr><td>就绪常驻内存（RSS）</td><td><b>27.0 MiB</b></td><td>110.6 MiB</td><td><b>4.1×</b></td></tr>
 <tr><td>安装体积</td><td>单文件 59.0 MiB（Linux 压缩包 23.7 MiB）</td><td>npm 目录 106.7 MiB + Node 120.6 MiB</td><td><b>约 3.9×</b></td></tr>
-</table>
+</table></div>
 <p>冷启动的定义是：从 <code>spawn()</code> 之前开始计时，到子进程在 JSONL 命令通道上回答第一个 <code>get_state</code> 请求为止，包含进程创建、参数解析、配置、模型目录、工具注册等初始化工作，不包含进程退出以及任何模型或工具的工作。内存是 agent 就绪后另起一轮读取到的 RSS。</p>
 <p><b>注意</b>，官方 README 里还有一组 Windows 11 上的数字（<code>--version</code> 17.5 ms 对 169.5 ms、冷启动 17.7 ms 对 189.5 ms、就绪 RSS 12.0 MiB 对 91.5 MiB），系统和版本都不同，绝对值不要与上表直接比较，看倍数和量级即可；测量方法和原始每轮数据都在仓库的 <code>docs/performance/benchmark-vs-pi.md</code>。<span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md" data-quote="Environment: Windows 11 (build 26200) / x86_64, rustc 1.97.1 `--release`, Node v25.9.0."><span class="ref">[8]</span></span></p>
 <p>这样的性能表现与 rpi 的架构密不可分：</p>
@@ -169,36 +190,249 @@ curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/in
 </code></pre>
 <p>装完在项目目录里敲 <code>rpi</code> 就能进交互界面。想用官方推荐的终端前端，先运行 <code>rpi install rpi-tui</code>；第一次用把模型 key 放进环境变量（比如 <code>ANTHROPIC_API_KEY</code>），或者按 <a href="https://github.com/bigfish1913/pi-rust#readme">README</a> 的说明在 <code>~/.rpi/agent/models.json</code> 配一个 OpenAI 兼容网关。Windows 的 PowerShell 一行命令、npm（<code>npm install -g @bigfishnpm/rpi</code>）、<code>cargo install rpi-cli</code>、Homebrew 和 Scoop 的装法都在 README 的 Install 一节。</p>
 <p>最后，谢谢 Mario Zechner 和 Pi 的贡献者们打下的起点，也谢谢每一位给 rpi 提过 PR、报过 bug、写过文档、在群里回答问题、在 WorkrPi 内测中帮忙 debug 的朋友。是这些代码、issue 和讨论让一个 8 月才开的仓库走到今天。rpi 还年轻，还没有形成无法撼动的大 ego，插件 ABI、桌面端、文档和扩展生态都有大量可以做的事；不管你是想找一个轻量的编程 agent 自用，还是想用 Rust 写自己的 agent 或插件，都欢迎来仓库看看，点个 star，开一个 issue 或 PR，或者到 README 里的微信群、Telegram 群里打个招呼。期待在社区里见到你。</p>
-<div id="srcpop">
+<div id="srcpop-zh" class="srcpop">
   <span class="pop-close">✕</span>
   <div class="pop-title">来源</div>
   <div class="pop-quote"></div>
   <div class="pop-link"></div>
 </div>
+</section>
+<section id="lang-en" class="lang-section" data-lang="en" hidden>
+
+<h1>rpi — a native Rust agent inspired by Pi (a coding agent)</h1>
+<p class="lede meta">Hello everyone. This is the first post about the <code>bigfish1913/pi-rust</code> project on Reddit, and it is also a milestone for the project. This post introduces the ecosystem and technical implementation of pi-rust (rpi) in full. If you are not yet familiar with the project, I hope this post will help.</p>
+<h2>1. Introduction</h2>
+<p>rpi is a high-performance, native Rust coding agent. The maintainer initially rewrote Pi in Rust, following the path blazed by this predecessor. As the project grew, it developed its own plugin system and execution facilities. In fact, it no longer shares any code with the TypeScript implementation.</p>
+<p>Compared with other agent implementations in the open-source community, rpi has three characteristics — the 3Rs:</p>
+<ul><li><b>Rust</b>: built with a high-performance programming language; even the desktop client follows the community frontier and uses GPUI.</li></ul>
+<ul><li><b>Rich</b>: rpi implements its plugin system through an application binary interface (ABI). The official website currently lists 54 packages (including 46 extensions: 36 official and 10 community; plus 4 skills, 2 desktop plugins, and 2 Agent Packages). Both official development and community contributions are active (queried from the official live API <code>/api/packages</code> on 2026-12-20; the repository's <code>catalog/packages.json</code> is a stricter official prebuilt catalog with 36 entries).</li></ul>
+<ul><li><b>Reusable</b>: rpi is first a set of Rust libraries (library-first), and the command-line program is built on top of them. It has two ways to use it: you can type <code>rpi</code> in a terminal and use it as a ready-made CLI agent, or get a GUI through the rpi-web extension and the native desktop client WorkrPi; or you can treat it as a component, install it in your own program, and run the agent in your own process. The rpi ecosystem also provides ready-made MCP and A2A plugins for using rpi in your own workflows.</li></ul>
+<h2>2. Ecosystem</h2>
+<h3>Seven official repositories, plus community projects</h3>
+<p><b>Official</b></p>
+<p>In short, the main repository pi-rust provides core capabilities such as model calls, tool execution, and sessions, while the other repositories explore different implementation forms and incremental additions.</p>
+<div class="table-wrap"><table>
+<tr><th>Repository</th><th>Maintained by</th><th>Role</th></tr>
+<tr><td><b>bigfish1913/pi-rust</b> (429 stars, 2026-12-20)</td><td>Official</td><td>The runtime itself, 11 crates under a single version number. The <code>rpi</code> command, SDK, plugin ABI</td></tr>
+<tr><td><b>pi-rust/rpi-extension</b></td><td>Official</td><td>Source repository for official extensions; the current extension catalog is also here</td></tr>
+<tr><td><b>pi-rust/rpi-package</b></td><td>Official</td><td>Agent package repository: each <code>packages/&lt;name&gt;/</code> is an independently released Agent (with extensions, skills, and persistent instructions), such as rpi-help, rpi-devflow, blogs</td></tr>
+<tr><td><b>pi-rust/rpi-work</b> (WorkrPi, 22 stars)</td><td>Official</td><td>Desktop GUI (Rust + GPUI) and mobile clients (Flutter: Android / iOS)</td></tr>
+<tr><td><b>pi-rust/rpi-skills</b></td><td>Official</td><td>Skills repository, published by domain: rpi, rust, writing, blogs</td></tr>
+<tr><td><b>pi-rust/rpi-plugins</b></td><td>Official</td><td>WorkrPi desktop plugin repository, such as review-workbench and scheduled tasks</td></tr>
+<tr><td><b>pi-rust/rpi-docs</b></td><td>Official</td><td>Documentation site (VitePress, Chinese and English): extensions, Packages, Skills, desktop plugins, and more</td></tr>
+</table></div>
+<p><b>Community</b></p>
+<p>Community extensions are not in the official organization. According to the README of the official extension repository, an extension can stay in its own GitHub repository; catalog inclusion does not require moving the source code into the official workspace. In addition, community repositories must pass official review before being listed, to ensure the security and reliability of extensions. The following table lists some community extensions or rpi-related application repositories, all individually maintained.</p>
+<div class="table-wrap"><table>
+<tr><th>Repository</th><th>Maintained by</th><th>Role</th></tr>
+<tr><td><b>DavidHinton-xcpc/WebrPi</b></td><td>Individual in the community</td><td>Android WebView shell, acting as a mobile app for rpi-web (not an independent native chat frontend; just a convenient remote control)</td></tr>
+<tr><td><b>sternelee/rpi-computer-use</b>, <b>rpi-swarm</b>, <b>rpi-webui</b></td><td>Individual in the community</td><td>Desktop operation, parallel workers, independent Web workspace</td></tr>
+<tr><td><b>dark-origin/jianjie-rpi-state</b>, <b>jianjie-rpi-notify</b>, etc.</td><td>Individual in the community</td><td>Status bar and group-bot notifications; the same account also has <b>jianjie-rpi-model-gateway</b> for model synchronization and proxying</td></tr>
+<tr><td><b>jixiuf/rpi-mesh</b>, <b>nsfoxer/rpi-opencode-extras</b>, <b>zyxisme/rpi-tavily</b></td><td>Individual in the community</td><td>Multi-instance coordination, opencode request headers and plan usage, Tavily search</td></tr>
+<tr><td><b>morler/rpi-anysearch</b>, <b>rpi-ihaveadhd</b>, <b>rpi-ponytail</b></td><td>Individual in the community</td><td>Web search, ADHD-friendly output rules, minimal-change rules (prompt extensions)</td></tr>
+<tr><td><b>AleAndForCode/rpi-nix</b>, <b>Yourstandby/RPiForge</b></td><td>Individual in the community</td><td>Nix packaging; Rust + Tauri desktop shell</td></tr>
+</table></div>
+<h3>Six entry points, one core</h3>
+<p>The six entry points share one core: execution always happens on the rpi host, while the outer shell is only responsible for display and interaction. This matches the division of labor in the repositories.</p>
+<p><img src="img/shells.svg" alt="Six doors, one backend"></p>
+<p class="cap">The same backend powers every entry point. Execution happens on the node; the shell only handles display and interaction.</p>
+<p><b>① Terminal TUI, <code>rpi</code></b> (main entry point)</p>
+<p>The terminal interaction interface. After installation, type <code>rpi</code> in a terminal to launch it.</p>
+<p>The official recommendation is to install an additional <code>rpi install rpi-tui</code> extension. This is an <b>independent terminal frontend extension</b> released from the rpi-extension repository and runs as a native RPC frontend; it is actively maintained. The <b>built-in native TUI</b> shipped with the host and written inside rpi-cli has stopped receiving updates and will be removed later, but can still be temporarily enabled with <code>--native-tui</code>.</p>
+<p><img src="img/rpi-interactive.png" alt="rpi-tui welcome page"></p>
+<p class="cap">Dark welcome page of the rpi-tui extension (v0.24.4, rpi 1.4.0).</p>
+<p><b>② Desktop GUI, WorkrPi</b></p>
+<p>The desktop interface uses GPUI (the framework from the Zed editor team) to draw the project tree, conversations, and Git diffs, and supports macOS, Windows, and Linux. Even if you feel that rpi is not mature enough to fit into your workflow, WorkrPi can switch backends via the ACP protocol, supporting Claude, Codex, OpenCode, and Pi. Android and iOS phones and tablets can roam across networks and remotely control the host to keep working.</p>
+<p>WorkrPi is still in beta and does have a number of small issues waiting to be resolved; however, the maintainers are currently focusing mainly on improving rpi's desktop client, and many community partners are helping with debugging. It is therefore reasonable to expect that WorkrPi will become an outstanding product in the GPUI landscape before long.</p>
+<p class="lazy-video" data-video="img/workrpi-mobile" data-poster="img/workrpi-mobile-poster.png" data-alt="WorkrPi mobile demo" data-class=""><img src="img/workrpi-mobile-poster.png" alt="WorkrPi mobile demo" loading="lazy" decoding="async"></p><noscript><p><a href="img/workrpi-mobile.gif">WorkrPi mobile demo GIF</a></p></noscript>
+<p class="cap">WorkrPi on mobile: scan-to-pair, phone confirmation, LAN interconnection, and cross-network roaming (official interface demo, v0.1.71).</p>
+<p><img src="img/rpi-work-desktop.png" alt="WorkrPi desktop"></p>
+<p class="cap">WorkrPi desktop: sidebar, conversation, and Git diff (v0.1.71, dark theme).</p>
+<p><b>③ Browser, <code>rpi-web</code></b></p>
+<p>This is a browser workspace where users can manage sessions by project and view replies, tool cards, files, and diffs. As mentioned earlier, the rpi service on the server is what actually reads and writes files, executes commands, and calls models; the browser only handles display and interaction and is a lightweight frontend. As a thin frontend, it provides the necessary GUI experience. Compared with the native CLI, sessions still use the same <code>rpi --mode rpc</code> subprocess; the additional overhead is mainly the HTTP/SSE service in the host and a browser page, with no separate Node frontend process. But it is worth it.</p>
+<p>In addition to UI improvements, the web app also makes cross-device collaboration more convenient. The current rpi-web has special mobile adaptations (touch keyboard, visual viewport height, mobile layout, file previews, etc.); core sessions, tool cards, files, and diffs are all usable on a phone. The project maintainer also uses rpi-web on mobile through WebrPi, and WebrPi supports saving and switching between multiple remote rpi-web sites.</p>
+<p><img src="img/rpi-web.png" alt="rpi-web browser workspace"></p>
+<p class="cap">rpi-web browser workspace (latest frontend).</p>
+<p class="lazy-video" data-video="img/rpi-web-mobile" data-poster="img/rpi-web-mobile-poster.png" data-alt="rpi-web on mobile" data-class="mobile-shot"><img src="img/rpi-web-mobile-poster.png" alt="rpi-web on mobile" class="mobile-shot" loading="lazy" decoding="async"></p><noscript><p><a href="img/rpi-web-mobile.gif">rpi-web on mobile GIF</a></p></noscript>
+<p class="cap">rpi-web on mobile: expanding tool records and a diff (latest frontend, 780×1688 animation).</p>
+<p><b>④ Remote mode, server / client</b></p>
+<p>The server runs the agent headlessly, prints a token at startup, and the local client does not need to carry anything. Considering rpi's excellent performance and very low memory footprint, it may be a good choice for agent applications targeting edge devices.</p>
+<p><b>⑤ MCP server, reverse invocation</b></p>
+<p>rpi can also act as an MCP server in reverse, allowing clients such as Claude Desktop and Zed to call your local agent. The recommended entry point is the standalone <code>rpi-mcp-bridge</code> shipped with releases (stdio or Streamable HTTP), while the extension itself provides <code>rpi --mcp</code>. The MCP server implementation demonstrates the reusability of rpi as a small and beautiful runtime. Notably, the technical blog post introducing this approach was also reposted by the WeChat official account “Rust 语言中文社区”: <a href="https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A">“Turn rpi into an MCP server: let other AI clients call your local Agent”</a>; the original is on <a href="https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/">the author's blog</a>.</p>
+<p><img src="img/mcp-call.svg" alt="MCP invocation"></p>
+<p class="cap">MCP mode: another Agent calls your local agent.</p>
+<p><b>⑥ Embedded SDK, the landing point of library-first</b></p>
+<p>The agent loop itself is a library. By adding the two crates <code>rpi-agent</code> and <code>rpi-ai</code>, you can run an agent in your own process, without spawning a subprocess and parsing its stdout. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p><img src="img/rpi-sdk-demo.gif" alt="SDK usage demo"></p>
+<p class="cap">SDK demo like <code>examples/minimal</code>. Faux provider, runs offline, no API key needed. Reused from the repository README's <code>docs/images/rpi-sdk-demo.gif</code>.</p>
+<h3>Plugin system</h3>
+<p>rpi's plugin system is similar to Pi's, providing ready-made incremental feature modules for agents, such as subagents, todo, ask_user, and more. Plugins and rpi interface through a fixed set of APIs (see below). In addition to mounting tools, plugins can mount model providers, slash commands, event hooks, Markdown renderers, and resources to discover.</p>
+<p>Of course, the description above applies to the native TUI. Recently the maintainer split the TUI into an extension; meanwhile rpi-web and WorkrPi have been continuously improved, greatly increasing usability, so the development complexity and maintenance cost of some plugins have increased. For UI design, for example, one previously only had to consider one platform (TUI), but now three platforms must be considered. In the future we will classify extensions and label the scenarios they support (tui, rpi-web, desktop, or all), so users can choose and developers can contribute more easily.</p>
+<h2>3. Technical implementation</h2>
+<h3>One chain, with clear upstream and downstream relationships</h3>
+<p>The entire project is split into 11 crates (Rust packages). The main chain is <code>rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness</code>, and dependencies may only be introduced along the direction of the arrows; CONTRIBUTING states that reverse dependencies will be rejected during review. <code>rpi-runtime</code> hangs under <code>rpi-ai</code>, <code>rpi-durable</code> and <code>rpi-tui</code> do not depend on any rpi package, <code>rpi-plugin-sdk</code> is a leaf package (normally it does not depend on the rpi runtime; only the optional <code>provider</code> feature introduces <code>rpi-ai</code>), <code>rpi-extensions</code> is composed of <code>rpi-plugin-sdk</code> and <code>rpi-ai</code> / <code>rpi-agent</code>, and <code>rpi-cli</code> sits at the top and handles assembly. All 11 packages share one version number, currently 1.4.0. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<p><img src="img/crates.svg" alt="Crate layering and dependency direction"></p>
+<p class="cap">Crate layering and dependency direction. The main chain points one way to the right; peripheral packages hang from their respective places.</p>
+<h3>After a crash, continue from a checkpoint</h3>
+<p>Sessions are stored as a tree and written to JSONL files. Streaming assistant frames are written as progress records; the durable writer batches up to 32 frames or about 50 ms and forces a flush before binding an assistant entry. If the process crashes halfway, the next run continues from the frames already committed, without repeating the whole turn. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<h3>Plugin interface and version iteration</h3>
+<p>Plugins are dynamically loaded libraries compiled separately (a cdylib with <code>#[repr(C)]</code>); the interface is a hand-written C ABI, panics are caught at the boundary with <code>catch_unwind</code>, and version negotiation uses <code>abi_version</code> and <code>struct_size</code>. The two sides can be built with different compiler versions, but when the ABI contract between host and SDK changes, extensions still need to be rebuilt according to the documentation. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<h3>Offline testing, not by luck</h3>
+<p>The <code>faux</code> provider is a fake model that does not access the network and responds according to a prewritten script. It is a first-class citizen and uses the same interface as real models; when testing agent logic such as session recovery and tool loops, it avoids false positives caused by network jitter. Real HTTP providers are behind feature flags, and the test suite does not access the network when those flags are disabled. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<h3>Performance: only runtime overhead</h3>
+<p>The figures below come from the same machine and the same test run, with both sides at v1.4.0.</p>
+<p>Test conditions: Linux x86_64, Intel i5-4210U, 4 logical cores, Node 24.20.0; rpi used the official Linux binary from GitHub Release, and pi used <code>@earendil-works/pi-coding-agent@1.4.0</code> installed locally via npm. Both ran in offline mode with a fresh temporary config directory each time (<code>RPI_OFFLINE</code> / <code>RPI_CODING_AGENT_DIR</code> and <code>PI_OFFLINE</code> / <code>PI_CODING_AGENT_DIR</code> respectively, without reading the real <code>~/.rpi/agent</code> or global extensions on the machine); after discarding 2 warm-up results, the median of 7 runs was taken. The script is <code>scripts/bench-vs-pi.mjs</code> in the repository.</p>
+<div class="table-wrap"><table>
+<tr><th>Metric</th><th>rpi 1.4.0 (Rust)</th><th>pi 1.4.0 (TypeScript, Node 24.20.0)</th><th>Difference</th></tr>
+<tr><td>Median <code>--version</code> time</td><td><b>4.7 ms</b></td><td>390.9 ms</td><td><b>82.7×</b></td></tr>
+<tr><td>Cold start (spawn → <code>get_state</code> response)</td><td><b>11.9 ms</b></td><td>490.7 ms</td><td><b>41.3×</b></td></tr>
+<tr><td>Ready-state resident memory (RSS)</td><td><b>27.0 MiB</b></td><td>110.6 MiB</td><td><b>4.1×</b></td></tr>
+<tr><td>Install size</td><td>Single file 59.0 MiB (Linux archive 23.7 MiB)</td><td>npm directory 106.7 MiB + Node 120.6 MiB</td><td><b>about 3.9×</b></td></tr>
+</table></div>
+<p>Cold start is defined as starting the timer just before <code>spawn()</code> and stopping when the child process answers the first <code>get_state</code> request over the JSONL command channel. It includes process creation, argument parsing, configuration, model catalog, tool registration, and other initialization work, but excludes process exit and any model or tool work. Memory is RSS read in a separate run after the agent is ready.</p>
+<p><b>Note</b>: the official README also includes another set of numbers on Windows 11 (<code>--version</code> 17.5 ms vs 169.5 ms; cold start 17.7 ms vs 189.5 ms; ready RSS 12.0 MiB vs 91.5 MiB). Because the system and versions differ, do not compare absolute values directly with the table above; look at the ratios and orders of magnitude. The measurement method and raw per-run data are in the repository's <code>docs/performance/benchmark-vs-pi.md</code>. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md" data-quote="Environment: Windows 11 (build 26200) / x86_64, rustc 1.97.1 `--release`, Node v25.9.0."><span class="ref">[8]</span></span></p>
+<p>This performance is closely tied to rpi's architecture:</p>
+<ul><li><b>Native single binary; startup is essentially process creation.</b> rpi is compiled to native code with Rust, and the release artifact is an <code>rpi</code> executable. It does not launch Node/V8, nor is there a <code>node_modules</code> tree to parse. In the official Windows benchmark, <code>--version</code> at 17.5 ms and cold start at 17.7 ms are almost equal, indicating that once the process starts, initialization adds almost no extra time; for pi, <code>--version</code> is 169.5 ms and cold start is 189.5 ms, with most of the time spent starting Node and only about 20 ms on its own JS initialization.</li></ul>
+<ul><li><b>Release builds are optimized for size.</b> The release profile in <code>Cargo.toml</code> sets <code>lto = &quot;thin&quot;</code>, <code>codegen-units = 16</code>, and <code>strip = &quot;symbols&quot;</code>. What users install is this optimized binary; no Rust toolchain is needed on the user's machine.</li></ul>
+<ul><li><b>The library and the CLI share the same implementation.</b> The agent loop, tools, providers, and sessions all live in crates; the <code>rpi</code> command is just an assembled shell. Built-in tools execute in the same process, without forking subprocesses.</li></ul>
+<ul><li><b>Memory savings come from not loading an entire JS dependency tree.</b> Only the required modules are loaded when ready. According to the official Host benchmark cited in the concurrency section below, 1,000 idle agents in one Host process use 58.3–60.8 MiB in total. For persistence, the durable writer batches up to 32 streaming frames or about 50 ms into JSONL writes, reducing the overhead of one file append per frame while retaining the committed progress prefix.</li></ul>
+<p><b>Note</b>: this table measures only runtime overhead: startup, ready-state memory, and install size. Model inference latency, tool-loop throughput, long-session memory growth, and TUI frame cost are outside the scope, and model capability is not compared. To reproduce on your own machine, the Install and Performance sections of the repository README contain the full commands; the core command is <code>node scripts/bench-vs-pi.mjs --pi &lt;path-to-pi&gt; --runs 7 --warmup 2</code>. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md" data-quote="rpi is a library-first coding-agent runtime written in Rust, plus a terminal agent built on top of it."><span class="ref">[5]</span></span></p>
+<h3>Concurrency: the Host amortizes the runtime</h3>
+<p>When 1,000 Mini Agents wait for model replies at the same time, giving each task its own process uses about 3.89 GiB in total (raw sample: 3,985.23 MiB). Switching to a shared group of 4 Hosts plus one Python batch client uses only 410.43 MiB, saving 89.7%. <span class="src" data-src="https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/" data-quote="pi-rust 是用 Rust 实现的 Pi 编码助手"><span class="ref">[2]</span></span></p>
+<p>The test uses Mini mode, with each task having its own session and connection. The independent group of 1,000 processes needs 1,000 Tokio runtimes, while the shared group's 4 Hosts each create one; that is where the difference comes from.</p>
+<p>Another official benchmark of the same Host mode (v1.2.1, macOS arm64, median <code>phys_footprint</code> of two whole processes at 58.28 / 60.84 MiB respectively) shows that 1,000 idle agents use 58.3 to 60.8 MiB in total. It measures a purely idle state, with no extensions and no requests; the 410.43 MiB above is the sum of processes for 1,000 tasks waiting for model replies, so these are not the same test. <span class="src" data-src="https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md" data-quote="In each run, `rpi host status` reported **1,000 registered, 1,000 resident and 1,000 owners**. Each agent had its own empty JSONL session. All shared one workspace. No extensions, tools or model requests were involved."><span class="ref">[9]</span></span></p>
+<p><img src="img/memory-comparison-device.svg" alt="1000-agent memory comparison"></p>
+<p class="cap">1,000 concurrent Agents: independent processes versus a shared group. Reused from blog post [2].</p>
+<h2>4. Community contributions</h2>
+<h3>Contribution overview</h3>
+<p>Since the project was founded, we have actively responded to suggestions and contributions from the community:</p>
+<p>As of 2026-12-20 03:31 UTC, the main repository was created on 2026-08-15 and has 429 stars and 76 forks; public releases have gone from v0.9.0 on 2026-10-25 through v1.4.0 (latest v1.4.0, 12-19 11:44 UTC), with 527 merged PRs and 117 issues on GitHub (11 issues still open).</p>
+<p>The project is not sustained by one person. The GitHub contributors API (queried 2026-12-20 03:31 UTC) returns 24 records (one is an automation bot, so 23 users), totaling 1,523 commits; maintainer bigfish1913 accounts for 1,224 commits (80.4%), with the rest from the community. Sorted by commit count, the leading community contributors are DavidHinton-xcpc (76), yansigit (64), zji996 (32), xiaozou-second (29), robinwlive (18), giovannirandykusuma (12), HQZ1111 (9), gqf2008 (6), and jnrobin139 (5, direct pushes without PRs), among others; there are also friends who submitted only one or two PRs.</p>
+<p>The GitHub issues API returned 704 issue/PR records in total (117 issues + 587 PRs, fetched 2026-12-20 03:31 UTC): of the 117 issues, 106 are closed (90.6%, median close time 15.8 hours); of the 587 PRs, 527 are merged (median merge time 1.7 hours, with 482 merged within 24 hours).</p>
+<p>These contributions span many areas. xiaozou-second mainly fixed the install script, Host socket paths, extension directory warnings, and TUI output cleanup; giovannirandykusuma worked on RPC <code>requireActive</code> semantics, per-model Responses reasoning summaries, and CLI/TUI tests; zji996 handled TUI layout, Markdown headings and tables, help, and keybindings; yansigit submitted many fixes for OAuth refresh, credential redaction, and plugin OAuth cancellation; robinwlive added capabilities such as <code>ReloadModels</code> and <code>StopRound</code> to the plugin SDK and handled re-signing of macOS native artifacts; HQZ1111 improved storage with JSONL line-level storage and paginated reads; gqf2008 fixed issues such as Anthropic tool schemas, tool-result adjacency and completion, and provider hot-switching; and DavidHinton-xcpc has long contributed changes to TUI themes, the welcome page, window restoration, and various details. This is only a partial list; the full list can be seen on GitHub's <a href="https://github.com/bigfish1913/pi-rust/graphs/contributors">contributors page</a> and in the notes for each release.</p>
+<p>Other repositories, especially extension repositories and individually maintained community repositories, are not listed one by one; community feedback and contributors who filed issues are also not listed individually. Thank you to all developers who contributed.</p>
+<h3>Contribution rules</h3>
+<p>Contribution rules are written in the repository's <a href="https://github.com/bigfish1913/pi-rust/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. The important ones are:</p>
+<ul><li><b>Open an issue before a PR.</b> Every PR must reference an existing issue (for example, <code>Closes #123</code>), or CI's <code>Require linked issue</code> check will block it; this also applies to documentation and typo-fix PRs, except for maintainers' own PRs and automated release PRs.</li></ul>
+<ul><li><b>Branch from <code>main</code> and do one thing at a time.</b> Fill out the PR template clearly, stating which crates changed and how it was verified.</li></ul>
+<ul><li><b>Run the gates locally before submitting.</b> Format with <code>cargo fmt --all -- --check</code>; CI runs <code>cargo check --workspace --all-targets --locked</code> on Linux and Windows, and <code>cargo test --workspace --locked</code> only on Linux; <code>-D warnings</code> is enabled (rustdoc warnings also fail the build). The minimum supported Rust version is 1.88, and CI additionally checks with 1.88.0. The test suite is fully offline, uses the <code>faux</code> provider, requires no API key, and does not allow network-dependent tests in the default path.</li></ul>
+<ul><li><b>Use Conventional Commits for commit messages.</b> For example, <code>feat(cli): ...</code> and <code>fix(tui): ...</code>. Chinese or English is fine; use the imperative mood and keep the subject within 72 characters.</li></ul>
+<ul><li><b>Respect the rules for public APIs and ABIs.</b> Public APIs should only be added incrementally within a minor version; breaking changes require a version bump and a CHANGELOG entry. New behavior must come with tests, preferably using an in-memory execution environment and the <code>faux</code> provider. Changes to the plugin ABI in <code>rpi-plugin-sdk</code> must explain the version-negotiation scheme in the PR description; changes to session persistence in <code>rpi-harness</code> must explain crash-recovery behavior.</li></ul>
+<ul><li><b>Releases are published by maintainers.</b> Ordinary PRs do not change version numbers; releases go through Actions → CI's <code>prepare_release</code>. Do not open public issues for security vulnerabilities; report them privately following <code>SECURITY.md</code>.</li></ul>
+<ul><li><b>Extensions do not have to move into the official repository.</b> An extension can stay in its own GitHub repository; choose Get listed on the official extension catalog page to submit it. Community repositories enter a review queue, while automatic approval and official badges are reserved for official repositories. To contribute an official extension directly, go to <code>pi-rust/rpi-extension</code>.</li></ul>
+<p>If you find a bug while using the project, or have a good idea, please open an issue or share it in the community. Pull requests are also welcome. We treat every contribution sincerely.</p>
+<h2>5. Conclusion</h2>
+<p>After reading this introduction, if you would like to try rpi, here is the quickest way to get started:</p>
+<p>Install <code>rpi</code> (Linux / macOS; the script detects the platform automatically, downloads the latest Release, and verifies SHA-256):</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/install.sh | sh
+</code></pre>
+<p>After installation, type <code>rpi</code> in your project directory to enter the interactive interface. To use the officially recommended terminal frontend, first run <code>rpi install rpi-tui</code>; on first use, put your model key in an environment variable (such as <code>ANTHROPIC_API_KEY</code>), or configure an OpenAI-compatible gateway in <code>~/.rpi/agent/models.json</code> as described in the <a href="https://github.com/bigfish1913/pi-rust#readme">README</a>. The one-line PowerShell command for Windows, npm (<code>npm install -g @bigfishnpm/rpi</code>), <code>cargo install rpi-cli</code>, Homebrew, and Scoop instructions are all in the Install section of the README.</p>
+<p>Finally, thank you to Mario Zechner and the contributors to Pi for laying the foundation, and to everyone who has submitted a PR, reported a bug, written documentation, answered questions in the community, or helped debug in the WorkrPi beta. It is these lines of code, issues, and discussions that have brought a repository opened only in August to where it is today. rpi is still young and has not developed an unshakeable ego; there is plenty to do in the plugin ABI, desktop client, documentation, and extension ecosystem. Whether you are looking for a lightweight coding agent for yourself or want to write your own agent or plugin in Rust, you are welcome to visit the repository, star it, open an issue or PR, or say hello in the WeChat or Telegram groups linked from the README. We hope to see you in the community.</p>
+<div id="srcpop-en" class="srcpop">
+  <span class="pop-close">✕</span>
+  <div class="pop-title">Source</div>
+  <div class="pop-quote"></div>
+  <div class="pop-link"></div>
+</div>
+</section>
+
 <script>
 (function(){
-  var pop = document.getElementById('srcpop');
-  function show(el, ev){
-    pop.querySelector('.pop-quote').textContent = el.getAttribute('data-quote') || '';
-    var linkEl = pop.querySelector('.pop-link');
-    var src = el.getAttribute('data-src');
-    if (src) { linkEl.innerHTML = '原文：<a href="' + src + '" target="_blank">' + src + '</a>'; linkEl.style.display = ''; }
-    else if (!el.getAttribute('data-quote')) { linkEl.innerHTML = '（该编号的来源已列于文末清单）'; linkEl.style.display = ''; }
-    else { linkEl.style.display = 'none'; }
-    pop.style.display = 'block';
-    pop.style.left = Math.max(8, Math.min(ev.clientX, window.innerWidth - 440)) + 'px';
-    pop.style.top = Math.max(8, Math.min(ev.clientY + 14, window.innerHeight - 220)) + 'px';
-  }
-  document.addEventListener('click', function(ev){
-    var t = ev.target;
-    while (t && t !== document.body){
-      if (t.classList && (t.classList.contains('src') || t.classList.contains('ref'))){ show(t, ev); ev.stopPropagation(); return; }
-      t = t.parentNode;
+  var root = document.documentElement;
+  var sections = { zh: document.getElementById('lang-zh'), en: document.getElementById('lang-en') };
+  var buttons = [].slice.call(document.querySelectorAll('.lang-switch button'));
+  var titles = { zh: 'rpi——受 Pi（a coding agent）启发而创建的 Rust 原生 Agent', en: 'rpi — a native Rust agent inspired by Pi (a coding agent)' };
+  function setLang(lang, push){
+    if (!sections[lang]) lang = 'zh';
+    Object.keys(sections).forEach(function(k){ if (sections[k]) sections[k].hidden = (k !== lang); });
+    root.lang = (lang === 'en' ? 'en' : 'zh-CN');
+    document.title = titles[lang];
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    if (push) {
+      try {
+        var u = new URL(location.href);
+        if (lang === 'en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
+        history.replaceState(null,'',u.pathname + (u.search || '') + u.hash);
+      } catch(e){}
     }
-    pop.style.display = 'none';
-  });
-  pop.addEventListener('click', function(ev){ if (ev.target.classList.contains('pop-close')) pop.style.display = 'none'; });
+    try { localStorage.setItem('rpi-article-lang', lang); } catch(e){}
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang, true); }); });
+  var params = new URLSearchParams(location.search);
+  var initial = params.get('lang') === 'en' ? 'en' : (params.get('lang') === 'zh' ? 'zh' : null);
+  if (!initial) { try { initial = localStorage.getItem('rpi-article-lang'); } catch(e){} }
+  setLang(initial || 'zh', false);
+
+  // Lazy-load videos when scrolled near the viewport. Use poster first, then MP4/WebM.
+  var lazy = [].slice.call(document.querySelectorAll('.lazy-video'));
+  function loadVideo(el){
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = '1';
+    var src = el.dataset.video, poster = el.dataset.poster, alt = el.dataset.alt || '', cls = el.dataset.class || '';
+    var v = document.createElement('video');
+    v.className = cls;
+    v.poster = poster;
+    v.controls = true;
+    v.muted = true;
+    v.loop = true;
+    v.preload = 'metadata';
+    v.setAttribute('playsinline','');
+    v.setAttribute('aria-label', alt);
+    var webm = document.createElement('source'); webm.src = src + '.webm'; webm.type = 'video/webm';
+    var mp4 = document.createElement('source'); mp4.src = src + '.mp4'; mp4.type = 'video/mp4';
+    v.appendChild(webm); v.appendChild(mp4);
+    var hint = document.createElement('span'); hint.className='play-hint'; hint.textContent = (root.lang === 'en' ? 'Click to play animation' : '点击查看动画');
+    var old = el.querySelector('img'); if (old) old.remove();
+    el.appendChild(v); el.appendChild(hint);
+    el.classList.remove('mobile-shot');
+    if (cls.indexOf('mobile-shot') !== -1) el.classList.add('mobile-shot');
+    v.addEventListener('loadeddata', function(){ hint.remove(); }, {once:true});
+    v.addEventListener('play', function(){ hint.remove(); }, {once:true});
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { loadVideo(e.target); io.unobserve(e.target); } });
+    }, { rootMargin: '300px 0px' });
+    lazy.forEach(function(el){ io.observe(el); });
+  } else { lazy.forEach(loadVideo); }
+
+  // Source popup, scoped to the active language section.
+  function wirePopup(scope){
+    if (!scope || scope.dataset.popupWired) return;
+    scope.dataset.popupWired = '1';
+    var pop = scope.querySelector('.srcpop');
+    if (!pop) return;
+    function show(el, ev){
+      pop.querySelector('.pop-quote').textContent = el.getAttribute('data-quote') || '';
+      var linkEl = pop.querySelector('.pop-link');
+      var src = el.getAttribute('data-src');
+      if (src) { linkEl.innerHTML = '原文：<a href="' + src + '" target="_blank">' + src + '</a>'; linkEl.style.display = ''; }
+      else if (!el.getAttribute('data-quote')) { linkEl.innerHTML = '（该编号的来源已列于文末清单）'; linkEl.style.display = ''; }
+      else { linkEl.style.display = 'none'; }
+      if (scope.dataset.lang === 'en') {
+        if (src) linkEl.innerHTML = 'Original: <a href="' + src + '" target="_blank">' + src + '</a>';
+        else if (!el.getAttribute('data-quote')) linkEl.innerHTML = '(The source for this number is listed at the end of the article)';
+      }
+      pop.style.display = 'block';
+      pop.style.left = Math.max(8, Math.min(ev.clientX, window.innerWidth - 440)) + 'px';
+      pop.style.top = Math.max(8, Math.min(ev.clientY + 14, window.innerHeight - 220)) + 'px';
+    }
+    scope.addEventListener('click', function(ev){
+      var t = ev.target;
+      while (t && t !== scope){
+        if (t.classList && (t.classList.contains('src') || t.classList.contains('ref'))){
+          var dataEl = (t.hasAttribute && (t.hasAttribute('data-src') || t.hasAttribute('data-quote'))) ? t : (t.closest ? t.closest('[data-src],[data-quote]') : null);
+          show(dataEl || t, ev); ev.stopPropagation(); return;
+        }
+        t = t.parentNode;
+      }
+      pop.style.display = 'none';
+    });
+    pop.addEventListener('click', function(ev){ if (ev.target.classList.contains('pop-close')) pop.style.display = 'none'; });
+  }
+  [sections.zh, sections.en].forEach(wirePopup);
 })();
 </script>
+
 </body>
 </html>
