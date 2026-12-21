@@ -128,6 +128,9 @@
 <p>Agent 的循环本身就是个库，引入 <code>rpi-agent</code> 加 <code>rpi-ai</code> 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。</p>
 <p><img src="img/rpi-sdk-demo.gif" alt="SDK 用法 demo"></p>
 <p class="cap">examples/minimal 同款 SDK demo。faux provider，离线运行，无需 API key。复用仓库 README 中的 <code>docs/images/rpi-sdk-demo.gif</code>。</p>
+<p>补充一个可在浏览器里直接体验的 <a href="https://davidhinton-xcpc.github.io/rpi-ui-demo/">rpi UI 演示网页</a>。这个网页演示了 rpi 的 TUI、Web 和桌面端 UI，还原了部分操作体验和阅读效果。需要说明的是，这份 demo 做得比较粗糙，实际产品会更加成熟。</p>
+<p><img src="img/ui-demo-home-zh.png" alt="rpi UI 演示首页（中文）"></p>
+<p class="cap">rpi UI 演示网页首页（中文，深色 UI，2026-12-21 截图）。</p>
 <h3>插件体系</h3>
 <p>rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模块，比如子代理、todo、ask_user 等。插件和 rpi 之间靠一套固定的接口对接（详见下文）。插件除了挂载工具，还能挂载模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。</p>
 <p>当然，以上描述针对的是原生 TUI。近期维护者已将 TUI 独立出来做成扩展；同时，rpi-web 和 WorkrPi 不断完善，可用性大幅提升，因此部分插件的开发复杂度和维护成本上升。譬如 UI 设计，原先只需考虑一个平台（TUI），现在要考虑三个平台。后续我们会对扩展进行分类，标注其适配的场景（tui、rpi-web、desktop 或者都支持），便于用户选用和开发者贡献。</p>
@@ -271,6 +274,9 @@ curl -fsSL https://raw.githubusercontent.com/bigfish1913/pi-rust/main/scripts/in
 <p>The agent loop itself is a library. By adding the two crates <code>rpi-agent</code> and <code>rpi-ai</code>, you can run an agent in your own process, without spawning a subprocess and parsing its stdout. </p>
 <p><img src="img/rpi-sdk-demo.gif" alt="SDK usage demo"></p>
 <p class="cap">SDK demo like <code>examples/minimal</code>. Faux provider, runs offline, no API key needed. Reused from the repository README's <code>docs/images/rpi-sdk-demo.gif</code>.</p>
+<p>There is also an <a href="https://davidhinton-xcpc.github.io/rpi-ui-demo/">rpi UI demo site</a> that you can try directly in a browser. It demonstrates rpi's TUI, Web, and desktop UIs, recreating part of the interaction and reading experience. To be candid, this demo is fairly rough; the actual products are more mature.</p>
+<p><img src="img/ui-demo-home-en.png" alt="rpi UI demo homepage (English)"></p>
+<p class="cap">rpi UI demo homepage (English, dark UI, captured 2026-12-21).</p>
 <h3>Plugin system</h3>
 <p>rpi's plugin system is similar to Pi's, providing ready-made incremental feature modules for agents, such as subagents, todo, ask_user, and more. Plugins and rpi interface through a fixed set of APIs (see below). In addition to mounting tools, plugins can mount model providers, slash commands, event hooks, Markdown renderers, and resources to discover.</p>
 <p>Of course, the description above applies to the native TUI. Recently the maintainer split the TUI into an extension; meanwhile rpi-web and WorkrPi have been continuously improved, greatly increasing usability, so the development complexity and maintenance cost of some plugins have increased. For UI design, for example, one previously only had to consider one platform (TUI), but now three platforms must be considered. In the future we will classify extensions and label the scenarios they support (tui, rpi-web, desktop, or all), so users can choose and developers can contribute more easily.</p>

@@ -117,6 +117,12 @@ The agent loop itself is a library. By adding the two crates `rpi-agent` and `rp
 
 *SDK demo like `examples/minimal`. Faux provider, runs offline, no API key needed. Reused from the repository README's `docs/images/rpi-sdk-demo.gif`.*
 
+There is also an [rpi UI demo site](https://davidhinton-xcpc.github.io/rpi-ui-demo/) that you can try directly in a browser. It demonstrates rpi's TUI, Web, and desktop UIs, recreating part of the interaction and reading experience. To be candid, this demo is fairly rough; the actual products are more mature.
+
+![rpi UI demo homepage (English)](img/ui-demo-home-en.png)
+
+*rpi UI demo homepage (English, dark UI, captured 2026-12-21).*
+
 ### Plugin system
 
 rpi's plugin system is similar to Pi's, providing ready-made incremental feature modules for agents, such as subagents, todo, ask_user, and more. Plugins and rpi interface through a fixed set of APIs (see below). In addition to mounting tools, plugins can mount model providers, slash commands, event hooks, Markdown renderers, and resources to discover.

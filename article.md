@@ -117,6 +117,12 @@ Agent 的循环本身就是个库，引入 `rpi-agent` 加 `rpi-ai` 两个 crate
 
 *examples/minimal 同款 SDK demo。faux provider，离线运行，无需 API key。复用仓库 README 中的 `docs/images/rpi-sdk-demo.gif`。*
 
+补充一个可在浏览器里直接体验的 [rpi UI 演示网页](https://davidhinton-xcpc.github.io/rpi-ui-demo/)。这个网页演示了 rpi 的 TUI、Web 和桌面端 UI，还原了部分操作体验和阅读效果。需要说明的是，这份 demo 做得比较粗糙，实际产品会更加成熟。
+
+![rpi UI 演示首页（中文）](img/ui-demo-home-zh.png)
+
+*rpi UI 演示网页首页（中文，深色 UI，2026-12-21 截图）。*
+
 ### 插件体系
 
 rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模块，比如子代理、todo、ask_user 等。插件和 rpi 之间靠一套固定的接口对接（详见下文）。插件除了挂载工具，还能挂载模型供应商、斜杠命令、事件钩子、Markdown 渲染器和要发现的资源。
