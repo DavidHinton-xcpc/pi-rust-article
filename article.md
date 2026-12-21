@@ -107,7 +107,7 @@ rpi 也能反过来充当 MCP 服务器，让 Claude Desktop、Zed 这类客户�
 
 **⑥ 嵌入 SDK，library-first 的落点**
 
-Agent 的循环本身就是个库，引入 `rpi-agent` 加 `rpi-ai` 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+Agent 的循环本身就是个库，引入 `rpi-agent` 加 `rpi-ai` 两个 crate，就能在你自己的进程里运行 agent，不用再开子进程并解析它的标准输出。
 
 ![SDK 用法 demo](img/rpi-sdk-demo.gif)
 
@@ -123,7 +123,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 ### 一条链，明确上下游关系
 
-整个项目拆成 11 个 crate（Rust 的包）。主链是 `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`，依赖只能沿箭头方向引入；CONTRIBUTING 写明反向依赖会在评审时被拒绝。`rpi-runtime` 挂在 `rpi-ai` 下面，`rpi-durable` 和 `rpi-tui` 不依赖任何 rpi 自身的包，`rpi-plugin-sdk` 是叶子包（通常不依赖 rpi 运行时，只有可选的 `provider` feature 才会引入 `rpi-ai`），`rpi-extensions` 由 `rpi-plugin-sdk` 和 `rpi-ai` / `rpi-agent` 组成，`rpi-cli` 位于最上层，负责装配。11 个包共用一个版本号，当前为 1.4.0。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+整个项目拆成 11 个 crate（Rust 的包）。主链是 `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`，依赖只能沿箭头方向引入；CONTRIBUTING 写明反向依赖会在评审时被拒绝。`rpi-runtime` 挂在 `rpi-ai` 下面，`rpi-durable` 和 `rpi-tui` 不依赖任何 rpi 自身的包，`rpi-plugin-sdk` 是叶子包（通常不依赖 rpi 运行时，只有可选的 `provider` feature 才会引入 `rpi-ai`），`rpi-extensions` 由 `rpi-plugin-sdk` 和 `rpi-ai` / `rpi-agent` 组成，`rpi-cli` 位于最上层，负责装配。11 个包共用一个版本号，当前为 1.4.0。
 
 ![crate 分层与依赖方向](img/crates.svg)
 
@@ -131,15 +131,15 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 ### 崩溃之后，从检查点继续
 
-会话以树形结构存储，写入 JSONL 文件。流式 assistant 帧会作为进度记录写入，durable writer 按最多 32 条或约 50 ms 聚合，并在绑定 assistant entry 前强制 flush。进程中途崩溃后，下次会从已经提交的帧继续运行，不用整轮重来。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+会话以树形结构存储，写入 JSONL 文件。流式 assistant 帧会作为进度记录写入，durable writer 按最多 32 条或约 50 ms 聚合，并在绑定 assistant entry 前强制 flush。进程中途崩溃后，下次会从已经提交的帧继续运行，不用整轮重来。
 
 ### 插件接口，怎么应对版本迭代
 
-插件是单独编译出来的动态库（`#[repr(C)]` 的 cdylib），接口是手写的 C ABI，panic 用 `catch_unwind` 拦截在边界内，并通过 `abi_version` 与 `struct_size` 进行版本协商。两端可以用不同版本的编译器构建，但宿主与 SDK 的 ABI 契约变更时，扩展仍需按文档重新构建。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+插件是单独编译出来的动态库（`#[repr(C)]` 的 cdylib），接口是手写的 C ABI，panic 用 `catch_unwind` 拦截在边界内，并通过 `abi_version` 与 `struct_size` 进行版本协商。两端可以用不同版本的编译器构建，但宿主与 SDK 的 ABI 契约变更时，扩展仍需按文档重新构建。
 
 ### 离线测试，不靠运气
 
-`faux` provider 是一个假模型，不联网，按事先写好的剧本给出回复。它是一等公民，和真实模型走同一套接口，在测试会话恢复、工具循环这些 agent 自身逻辑时，能避免因网络抖动而误报。真实的 HTTP provider 放在 feature flag 后面，测试套件未开启它时就不会联网。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+`faux` provider 是一个假模型，不联网，按事先写好的剧本给出回复。它是一等公民，和真实模型走同一套接口，在测试会话恢复、工具循环这些 agent 自身逻辑时，能避免因网络抖动而误报。真实的 HTTP provider 放在 feature flag 后面，测试套件未开启它时就不会联网。
 
 ### 性能，只看运行时开销
 
@@ -156,7 +156,7 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 冷启动的定义是：从 `spawn()` 之前开始计时，到子进程在 JSONL 命令通道上回答第一个 `get_state` 请求为止，包含进程创建、参数解析、配置、模型目录、工具注册等初始化工作，不包含进程退出以及任何模型或工具的工作。内存是 agent 就绪后另起一轮读取到的 RSS。
 
-**注意**，官方 README 里还有一组 Windows 11 上的数字（`--version` 17.5 ms 对 169.5 ms、冷启动 17.7 ms 对 189.5 ms、就绪 RSS 12.0 MiB 对 91.5 MiB），系统和版本都不同，绝对值不要与上表直接比较，看倍数和量级即可；测量方法和原始每轮数据都在仓库的 `docs/performance/benchmark-vs-pi.md`。[[8]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md)
+**注意**，官方 README 里还有一组 Windows 11 上的数字（`--version` 17.5 ms 对 169.5 ms、冷启动 17.7 ms 对 189.5 ms、就绪 RSS 12.0 MiB 对 91.5 MiB），系统和版本都不同，绝对值不要与上表直接比较，看倍数和量级即可；测量方法和原始每轮数据都在仓库的 `docs/performance/benchmark-vs-pi.md`。
 
 这样的性能表现与 rpi 的架构密不可分：
 
@@ -168,15 +168,15 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 
 - **内存的节省来自不需要加载整棵 JS 依赖树。** 就绪时只加载所需模块；根据前面并发一节引用的官方 Host 基准，1000 个闲置 agent 放在一个 Host 进程里时总共占用 58.3–60.8 MiB。在持久化方面，流式帧由 durable writer 按最多 32 条或约 50 ms 聚合写入 JSONL，减少每帧一次文件追加的开销，同时保留已经提交的进度前缀。
 
-**注意**，这张表只衡量运行时开销：启动、就绪内存和安装体积。模型推理延迟、工具循环吞吐、长会话内存增长和 TUI 帧成本都不在测量范围内，模型能力也不在比较范围内。想在自己的机器上复现，仓库 README 的 Install 和 Performance 两节有完整命令，核心命令是 `node scripts/bench-vs-pi.mjs --pi <path-to-pi> --runs 7 --warmup 2`。[[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+**注意**，这张表只衡量运行时开销：启动、就绪内存和安装体积。模型推理延迟、工具循环吞吐、长会话内存增长和 TUI 帧成本都不在测量范围内，模型能力也不在比较范围内。想在自己的机器上复现，仓库 README 的 Install 和 Performance 两节有完整命令，核心命令是 `node scripts/bench-vs-pi.mjs --pi <path-to-pi> --runs 7 --warmup 2`。
 
 ### 并发，Host 把运行时摊薄
 
-1000 个 Mini Agent 同时等待模型回复时，每个任务各开一个进程总共约占 3.89 GiB（原始采样 3,985.23 MiB）。换成 4 个 Host 加 1 个 Python 批量客户端的共享组后，只占 410.43 MiB，节省了 89.7%。[[2]](https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/)
+1000 个 Mini Agent 同时等待模型回复时，每个任务各开一个进程总共约占 3.89 GiB（原始采样 3,985.23 MiB）。换成 4 个 Host 加 1 个 Python 批量客户端的共享组后，只占 410.43 MiB，节省了 89.7%。
 
 测试条件是 Mini 模式，每个任务使用独立的会话和连接。独立组的 1000 个进程需要创建 1000 套 Tokio 运行时，共享组的 4 个 Host 则各建一套，差距就来自这里。
 
-同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 `phys_footprint` 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。[[9]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md)
+同一类 Host 模式的另一组官方基准（v1.2.1，macOS arm64，两个整进程的 `phys_footprint` 中位数分别为 58.28 / 60.84 MiB）：1000 个闲置 agent 共占用 58.3 到 60.8 MiB。它衡量的是纯闲置状态，无扩展、无请求；上面的 410.43 MiB 是 1000 个任务在等待模型回复时的进程总和，两者不是同一项测试。
 
 ![1000 agent 内存对比](img/memory-comparison-device.svg)
 

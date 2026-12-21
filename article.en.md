@@ -51,7 +51,7 @@ Community extensions are not in the official organization. According to the READ
 
 The six entry points share one core: execution always happens on the rpi host, while the outer shell is only responsible for display and interaction. This matches the division of labor in the repositories.
 
-![Six doors, one backend](img/shells.svg)
+![Six doors, one backend](img/en-shells.svg)
 
 *The same backend powers every entry point. Execution happens on the node; the shell only handles display and interaction.*
 
@@ -75,7 +75,7 @@ WorkrPi is still in beta and does have a number of small issues waiting to be re
 
 *WorkrPi on mobile demo poster: scan-to-pair, phone confirmation, LAN interconnection, and cross-network roaming (playable animation on the web page; official interface demo, v0.1.71).*
 
-![WorkrPi desktop](img/rpi-work-desktop.png)
+![WorkrPi desktop](img/en-rpi-work-desktop.png)
 
 *WorkrPi desktop: sidebar, conversation, and Git diff (v0.1.71, dark theme).*
 
@@ -85,7 +85,7 @@ This is a browser workspace where users can manage sessions by project and view 
 
 In addition to UI improvements, the web app also makes cross-device collaboration more convenient. The current rpi-web has special mobile adaptations (touch keyboard, visual viewport height, mobile layout, file previews, etc.); core sessions, tool cards, files, and diffs are all usable on a phone. The project maintainer also uses rpi-web on mobile through WebrPi, and WebrPi supports saving and switching between multiple remote rpi-web sites.
 
-![rpi-web browser workspace](img/rpi-web.png)
+![rpi-web browser workspace](img/en-rpi-web.png)
 
 *rpi-web browser workspace (latest frontend).*
 
@@ -101,13 +101,13 @@ The server runs the agent headlessly, prints a token at startup, and the local c
 
 rpi can also act as an MCP server in reverse, allowing clients such as Claude Desktop and Zed to call your local agent. The recommended entry point is the standalone `rpi-mcp-bridge` shipped with releases (stdio or Streamable HTTP), while the extension itself provides `rpi --mcp`. The MCP server implementation demonstrates the reusability of rpi as a small and beautiful runtime. Notably, the technical blog post introducing this approach was also reposted by the WeChat official account “Rust 语言中文社区”: [“Turn rpi into an MCP server: let other AI clients call your local Agent”](https://mp.weixin.qq.com/s/nGP9QGGxSteNH91-5IKQ7A); the original is on [the author’s blog](https://blog.bigfisharc.cn/blog/20261122-2130-ba-rpibian-cheng-mcpfu-wu-qi-rang-bie-de-aike-hu-duan-diao-yong-ni-ben-ji-de-agent/).
 
-![MCP invocation](img/mcp-call.svg)
+![MCP invocation](img/en-mcp-call.svg)
 
 *MCP mode: another Agent calls your local agent.*
 
 **⑥ Embedded SDK, the landing point of library-first**
 
-The agent loop itself is a library. By adding the two crates `rpi-agent` and `rpi-ai`, you can run an agent in your own process, without spawning a subprocess and parsing its stdout. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+The agent loop itself is a library. By adding the two crates `rpi-agent` and `rpi-ai`, you can run an agent in your own process, without spawning a subprocess and parsing its stdout.
 
 ![SDK usage demo](img/rpi-sdk-demo.gif)
 
@@ -123,23 +123,23 @@ Of course, the description above applies to the native TUI. Recently the maintai
 
 ### One chain, with clear upstream and downstream relationships
 
-The entire project is split into 11 crates (Rust packages). The main chain is `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`, and dependencies may only be introduced along the direction of the arrows; CONTRIBUTING states that reverse dependencies will be rejected during review. `rpi-runtime` hangs under `rpi-ai`, `rpi-durable` and `rpi-tui` do not depend on any rpi package, `rpi-plugin-sdk` is a leaf package (normally it does not depend on the rpi runtime; only the optional `provider` feature introduces `rpi-ai`), `rpi-extensions` is composed of `rpi-plugin-sdk` and `rpi-ai` / `rpi-agent`, and `rpi-cli` sits at the top and handles assembly. All 11 packages share one version number, currently 1.4.0. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+The entire project is split into 11 crates (Rust packages). The main chain is `rpi-telemetry → rpi-ai → rpi-agent → rpi-tools → rpi-harness`, and dependencies may only be introduced along the direction of the arrows; CONTRIBUTING states that reverse dependencies will be rejected during review. `rpi-runtime` hangs under `rpi-ai`, `rpi-durable` and `rpi-tui` do not depend on any rpi package, `rpi-plugin-sdk` is a leaf package (normally it does not depend on the rpi runtime; only the optional `provider` feature introduces `rpi-ai`), `rpi-extensions` is composed of `rpi-plugin-sdk` and `rpi-ai` / `rpi-agent`, and `rpi-cli` sits at the top and handles assembly. All 11 packages share one version number, currently 1.4.0.
 
-![Crate layering and dependency direction](img/crates.svg)
+![Crate layering and dependency direction](img/en-crates.svg)
 
 *Crate layering and dependency direction. The main chain points one way to the right; peripheral packages hang from their respective places.*
 
 ### After a crash, continue from a checkpoint
 
-Sessions are stored as a tree and written to JSONL files. Streaming assistant frames are written as progress records; the durable writer batches up to 32 frames or about 50 ms and forces a flush before binding an assistant entry. If the process crashes halfway, the next run continues from the frames already committed, without repeating the whole turn. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+Sessions are stored as a tree and written to JSONL files. Streaming assistant frames are written as progress records; the durable writer batches up to 32 frames or about 50 ms and forces a flush before binding an assistant entry. If the process crashes halfway, the next run continues from the frames already committed, without repeating the whole turn.
 
 ### Plugin interface and version iteration
 
-Plugins are dynamically loaded libraries compiled separately (a cdylib with `#[repr(C)]`); the interface is a hand-written C ABI, panics are caught at the boundary with `catch_unwind`, and version negotiation uses `abi_version` and `struct_size`. The two sides can be built with different compiler versions, but when the ABI contract between host and SDK changes, extensions still need to be rebuilt according to the documentation. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+Plugins are dynamically loaded libraries compiled separately (a cdylib with `#[repr(C)]`); the interface is a hand-written C ABI, panics are caught at the boundary with `catch_unwind`, and version negotiation uses `abi_version` and `struct_size`. The two sides can be built with different compiler versions, but when the ABI contract between host and SDK changes, extensions still need to be rebuilt according to the documentation.
 
 ### Offline testing, not by luck
 
-The `faux` provider is a fake model that does not access the network and responds according to a prewritten script. It is a first-class citizen and uses the same interface as real models; when testing agent logic such as session recovery and tool loops, it avoids false positives caused by network jitter. Real HTTP providers are behind feature flags, and the test suite does not access the network when those flags are disabled. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+The `faux` provider is a fake model that does not access the network and responds according to a prewritten script. It is a first-class citizen and uses the same interface as real models; when testing agent logic such as session recovery and tool loops, it avoids false positives caused by network jitter. Real HTTP providers are behind feature flags, and the test suite does not access the network when those flags are disabled.
 
 ### Performance: only runtime overhead
 
@@ -156,7 +156,7 @@ Test conditions: Linux x86_64, Intel i5-4210U, 4 logical cores, Node 24.20.0; rp
 
 Cold start is defined as starting the timer just before `spawn()` and stopping when the child process answers the first `get_state` request over the JSONL command channel. It includes process creation, argument parsing, configuration, model catalog, tool registration, and other initialization work, but excludes process exit and any model or tool work. Memory is RSS read in a separate run after the agent is ready.
 
-**Note**: the official README also includes another set of numbers on Windows 11 (`--version` 17.5 ms vs 169.5 ms; cold start 17.7 ms vs 189.5 ms; ready RSS 12.0 MiB vs 91.5 MiB). Because the system and versions differ, do not compare absolute values directly with the table above; look at the ratios and orders of magnitude. The measurement method and raw per-run data are in the repository's `docs/performance/benchmark-vs-pi.md`. [[8]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/benchmark-vs-pi.md)
+**Note**: the official README also includes another set of numbers on Windows 11 (`--version` 17.5 ms vs 169.5 ms; cold start 17.7 ms vs 189.5 ms; ready RSS 12.0 MiB vs 91.5 MiB). Because the system and versions differ, do not compare absolute values directly with the table above; look at the ratios and orders of magnitude. The measurement method and raw per-run data are in the repository's `docs/performance/benchmark-vs-pi.md`.
 
 This performance is closely tied to rpi's architecture:
 
@@ -168,17 +168,17 @@ This performance is closely tied to rpi's architecture:
 
 - **Memory savings come from not loading an entire JS dependency tree.** Only the required modules are loaded when ready. According to the official Host benchmark cited in the concurrency section below, 1,000 idle agents in one Host process use 58.3–60.8 MiB in total. For persistence, the durable writer batches up to 32 streaming frames or about 50 ms into JSONL writes, reducing the overhead of one file append per frame while retaining the committed progress prefix.
 
-**Note**: this table measures only runtime overhead: startup, ready-state memory, and install size. Model inference latency, tool-loop throughput, long-session memory growth, and TUI frame cost are outside the scope, and model capability is not compared. To reproduce on your own machine, the Install and Performance sections of the repository README contain the full commands; the core command is `node scripts/bench-vs-pi.mjs --pi <path-to-pi> --runs 7 --warmup 2`. [[5]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/README.md)
+**Note**: this table measures only runtime overhead: startup, ready-state memory, and install size. Model inference latency, tool-loop throughput, long-session memory growth, and TUI frame cost are outside the scope, and model capability is not compared. To reproduce on your own machine, the Install and Performance sections of the repository README contain the full commands; the core command is `node scripts/bench-vs-pi.mjs --pi <path-to-pi> --runs 7 --warmup 2`.
 
 ### Concurrency: the Host amortizes the runtime
 
-When 1,000 Mini Agents wait for model replies at the same time, giving each task its own process uses about 3.89 GiB in total (raw sample: 3,985.23 MiB). Switching to a shared group of 4 Hosts plus one Python batch client uses only 410.43 MiB, saving 89.7%. [[2]](https://blog.bigfisharc.cn/blog/rpi-host-1000-agent/)
+When 1,000 Mini Agents wait for model replies at the same time, giving each task its own process uses about 3.89 GiB in total (raw sample: 3,985.23 MiB). Switching to a shared group of 4 Hosts plus one Python batch client uses only 410.43 MiB, saving 89.7%.
 
 The test uses Mini mode, with each task having its own session and connection. The independent group of 1,000 processes needs 1,000 Tokio runtimes, while the shared group's 4 Hosts each create one; that is where the difference comes from.
 
-Another official benchmark of the same Host mode (v1.2.1, macOS arm64, median `phys_footprint` of two whole processes at 58.28 / 60.84 MiB respectively) shows that 1,000 idle agents use 58.3 to 60.8 MiB in total. It measures a purely idle state, with no extensions and no requests; the 410.43 MiB above is the sum of processes for 1,000 tasks waiting for model replies, so these are not the same test. [[9]](https://raw.githubusercontent.com/bigfish1913/pi-rust/main/docs/performance/host-memory.md)
+Another official benchmark of the same Host mode (v1.2.1, macOS arm64, median `phys_footprint` of two whole processes at 58.28 / 60.84 MiB respectively) shows that 1,000 idle agents use 58.3 to 60.8 MiB in total. It measures a purely idle state, with no extensions and no requests; the 410.43 MiB above is the sum of processes for 1,000 tasks waiting for model replies, so these are not the same test.
 
-![1000-agent memory comparison](img/memory-comparison-device.svg)
+![1000-agent memory comparison](img/en-memory-comparison-device.svg)
 
 *1,000 concurrent Agents: independent processes versus a shared group. Reused from blog post [2].*
 

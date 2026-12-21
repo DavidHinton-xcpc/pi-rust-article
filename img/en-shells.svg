@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#536663"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill:#F7F4EA; }
+    .box { fill:#FFFDF6; stroke:#C9BF9F; stroke-width:1.6; }
+    .core { fill:#E4EAE0; stroke:#006854; stroke-width:2; }
+    .lbl { font-size:14.5px; font-weight:600; fill:#172A26; }
+    .sub { font-size:11px; fill:#536663; }
+    .link { stroke:#536663; stroke-width:1.7; fill:none; marker-end:url(#arr); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="820" height="420" rx="14"/>
+
+  <rect class="box core" x="310" y="178" width="200" height="64" rx="12"/>
+  <text class="lbl" x="330" y="205">rpi core</text>
+  <text class="sub" x="330" y="224">Execution on the host; shells only display and interact</text>
+
+  <!-- top row -->
+  <rect class="box" x="30" y="34" width="230" height="58" rx="10"/>
+  <text class="lbl" x="46" y="58">① Terminal TUI</text>
+  <text class="sub" x="46" y="77">rpi-tui extension (active)</text>
+
+  <rect class="box" x="295" y="34" width="230" height="58" rx="10"/>
+  <text class="lbl" x="311" y="58">② Desktop GUI</text>
+  <text class="sub" x="311" y="77">WorkrPi（Rust + GPUI）</text>
+
+  <rect class="box" x="560" y="34" width="230" height="58" rx="10"/>
+  <text class="lbl" x="576" y="58">③ Browser</text>
+  <text class="sub" x="576" y="77">rpi-web workspace</text>
+
+  <!-- bottom row -->
+  <rect class="box" x="30" y="330" width="230" height="58" rx="10"/>
+  <text class="lbl" x="46" y="354">④ Remote mode</text>
+  <text class="sub" x="46" y="373">server / client</text>
+
+  <rect class="box" x="295" y="330" width="230" height="58" rx="10"/>
+  <text class="lbl" x="311" y="354">⑤ MCP server</text>
+  <text class="sub" x="311" y="373">rpi-mcp-bridge · rpi --mcp</text>
+
+  <rect class="box" x="560" y="330" width="230" height="58" rx="10"/>
+  <text class="lbl" x="576" y="354">⑥ Embedded SDK</text>
+  <text class="sub" x="576" y="373">rpi-agent + rpi-ai</text>
+
+  <path class="link" d="M160,94 L360,176"/>
+  <path class="link" d="M410,94 L410,176"/>
+  <path class="link" d="M660,94 L460,176"/>
+  <path class="link" d="M160,328 L360,246"/>
+  <path class="link" d="M410,328 L410,246"/>
+  <path class="link" d="M660,328 L460,246"/>
+</svg>

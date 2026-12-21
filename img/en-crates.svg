@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#536663"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill:#F7F4EA; }
+    .box { fill:#FFFDF6; stroke:#C9BF9F; stroke-width:1.6; }
+    .core { fill:#E4EAE0; stroke:#006854; stroke-width:2; }
+    .lbl { font-size:14.5px; font-weight:600; fill:#172A26; }
+    .sub { font-size:11px; fill:#536663; }
+    .acc { fill:#A8551F; font-weight:600; }
+    .link { stroke:#536663; stroke-width:1.8; fill:none; marker-end:url(#arr); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1000" height="500" rx="14"/>
+
+  <!-- cli -->
+  <rect class="box" x="20" y="18" width="960" height="56" rx="10"/>
+  <text class="lbl" x="38" y="42">rpi-cli</text>
+  <text class="sub" x="38" y="61">Assembly entry · 9 direct product crates (telemetry, ai, runtime, agent, tools, harness, tui, plugin-sdk, extensions; durable via harness)</text>
+
+  <!-- satellites -->
+  <rect class="box" x="120" y="112" width="240" height="56" rx="9"/>
+  <text class="lbl" x="136" y="136">rpi-runtime</text>
+  <text class="sub" x="136" y="154">Model catalog · credentials; depends on rpi-ai</text>
+
+  <rect class="box" x="390" y="112" width="250" height="56" rx="9"/>
+  <text class="lbl" x="406" y="136">rpi-extensions</text>
+  <text class="sub" x="406" y="154">Depends on plugin-sdk / rpi-ai / rpi-agent</text>
+
+  <rect class="box" x="712" y="112" width="268" height="56" rx="9"/>
+  <text class="lbl" x="728" y="136">rpi-tui (crate)</text>
+  <text class="sub" x="728" y="154">Library crate (not the rpi-tui extension); no rpi dependencies</text>
+
+  <!-- main chain -->
+  <rect class="core box" x="20" y="262" width="152" height="62" rx="9"/>
+  <text class="lbl" x="35" y="287">rpi-telemetry</text>
+  <text class="sub" x="35" y="306">span / event contract</text>
+
+  <rect class="core box" x="206" y="262" width="112" height="62" rx="9"/>
+  <text class="lbl" x="221" y="287">rpi-ai</text>
+  <text class="sub" x="221" y="306">model adaptation</text>
+
+  <rect class="core box" x="352" y="262" width="126" height="62" rx="9"/>
+  <text class="lbl" x="367" y="287">rpi-agent</text>
+  <text class="sub" x="367" y="306">agent loop</text>
+
+  <rect class="core box" x="512" y="262" width="116" height="62" rx="9"/>
+  <text class="lbl" x="527" y="287">rpi-tools</text>
+  <text class="sub" x="527" y="306">built-in tools</text>
+
+  <rect class="core box" x="662" y="262" width="156" height="62" rx="9"/>
+  <text class="lbl" x="677" y="287">rpi-harness</text>
+  <text class="sub" x="677" y="306">session tree · JSONL</text>
+
+  <rect class="box" x="852" y="262" width="128" height="62" rx="9"/>
+  <text class="lbl" x="867" y="287">rpi-durable</text>
+  <text class="sub" x="867" y="306">no rpi dependencies</text>
+
+  <!-- plugin sdk -->
+  <rect class="box" x="420" y="408" width="330" height="58" rx="9"/>
+  <text class="lbl" x="436" y="432">rpi-plugin-sdk</text>
+  <text class="sub" x="436" y="450">Stable C ABI contract; optional provider feature depends on rpi-ai</text>
+
+  <!-- main chain edges (dependency -> dependent, left to right) -->
+  <path class="link" d="M172,293 L204,293"/>
+  <path class="link" d="M318,293 L350,293"/>
+  <path class="link" d="M478,293 L510,293"/>
+  <path class="link" d="M628,293 L660,293"/>
+
+  <!-- durable -> harness (harness depends on durable) -->
+  <path class="link" d="M852,293 L820,293"/>
+
+  <!-- ai -> runtime -->
+  <path class="link" d="M240,260 L240,170"/>
+  <!-- agent -> extensions -->
+  <path class="link" d="M515,260 L515,170"/>
+  <!-- plugin-sdk -> tools -->
+  <path class="link" d="M585,406 L585,326"/>
+</svg>

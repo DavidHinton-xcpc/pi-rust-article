@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="760" viewBox="0 0 860 760" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#536663"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A8551F"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill:#F7F4EA; }
+    .box { fill:#FFFDF6; stroke:#C9BF9F; stroke-width:1.6; }
+    .sess { fill:#FBF8EE; stroke:#C9BF9F; stroke-width:1.4; stroke-dasharray:6 5; }
+    .green { fill:#E4EAE0; stroke:#006854; stroke-width:2; }
+    .peach { fill:#FCEDE0; stroke:#D08A55; stroke-width:1.8; }
+    .lbl { font-size:17px; font-weight:700; fill:#172A26; }
+    .sub { font-size:12.5px; fill:#536663; }
+    .cap { font-size:12px; font-weight:600; fill:#A8551F; }
+    .pill { fill:#FFFDF6; stroke:#C9BF9F; stroke-width:1.2; }
+    .pilltxt { font-size:11.5px; fill:#172A26; }
+    .link { stroke:#536663; stroke-width:1.9; fill:none; marker-end:url(#arr); }
+    .linkP { stroke:#A8551F; stroke-width:1.9; fill:none; stroke-dasharray:5 4; marker-end:url(#arrP); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="860" height="760" rx="14"/>
+
+  <!-- MCP client -->
+  <rect class="box" x="150" y="26" width="560" height="96" rx="14"/>
+  <text class="lbl" x="430" y="66" text-anchor="middle">MCP client</text>
+  <text class="sub" x="430" y="90" text-anchor="middle">Claude Desktop / Zed</text>
+
+  <!-- Arrow: client -> bridge, with label -->
+  <path class="link" d="M430,124 L430,206"/>
+  <rect class="pill" x="345" y="146" width="170" height="26" rx="13"/>
+  <text class="pilltxt" x="430" y="164" text-anchor="middle">MCP JSON-RPC</text>
+
+  <!-- session frame -->
+  <rect class="sess" x="70" y="212" width="720" height="484" rx="16"/>
+  <rect class="pill" x="92" y="226" width="148" height="26" rx="13"/>
+  <text class="cap" x="166" y="244" text-anchor="middle">One MCP session</text>
+
+  <!-- bridge -->
+  <rect class="green" x="150" y="266" width="560" height="96" rx="12"/>
+  <text class="lbl" x="430" y="306" text-anchor="middle">rpi-mcp-bridge</text>
+  <text class="sub" x="430" y="330" text-anchor="middle">stdio / HTTP</text>
+
+  <path class="link" d="M430,364 L430,432"/>
+  <rect class="pill" x="370" y="380" width="120" height="26" rx="13"/>
+  <text class="pilltxt" x="430" y="398" text-anchor="middle">native RPC</text>
+
+  <!-- native session -->
+  <rect class="green" x="150" y="438" width="560" height="96" rx="12"/>
+  <text class="lbl" x="430" y="478" text-anchor="middle">rpi --mode rpc</text>
+  <text class="sub" x="430" y="502" text-anchor="middle">native session</text>
+
+  <path class="link" d="M430,536 L430,596"/>
+  <rect class="pill" x="370" y="552" width="120" height="26" rx="13"/>
+  <text class="pilltxt" x="430" y="570" text-anchor="middle">tool call</text>
+
+  <!-- tools / workspace -->
+  <rect class="peach" x="150" y="602" width="560" height="76" rx="12"/>
+  <text class="lbl" x="430" y="633" text-anchor="middle">tools / workspace</text>
+  <text class="sub" x="430" y="656" text-anchor="middle">files / commands / network</text>
+
+  <!-- result return path on right -->
+  <path class="linkP" d="M710,640 L790,640 L790,74 L716,74"/>
+  <rect class="pill" x="756" y="340" width="68" height="26" rx="13" fill="#F7F4EA"/>
+  <text class="pilltxt" x="790" y="358" text-anchor="middle">result</text>
+</svg>
