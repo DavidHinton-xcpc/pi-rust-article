@@ -12,6 +12,10 @@ rpi 是一个 Rust 原生的高性能编程 agent。维护者最早就是把 Pi 
 
 - Rich：rpi 使用应用二进制接口（ABI）实现插件系统，目前官网已发布 54 个包（其中 46 个扩展：官方 36 个、社区 10 个；另有技能 4 个、桌面插件 2 个、Agent Package 2 个），官方开发和社区贡献都有，开发氛围浓厚（官网实时接口 `/api/packages`，2026-12-20 查询；仓库 `catalog/packages.json` 是更严格的官方预编译目录，36 条）。
 
+![rpi 扩展目录网页（中文）](img/packages-zh.png)
+
+*官网扩展目录页（中文，2026-12-21 截图；显示 54 个已发布包）。*
+
 - Reusable：rpi 先是一套用 Rust 写的库（library-first），然后才在库上面搭了一个命令行程序。所以它有两种用法：一是你直接在终端里敲 `rpi`，把它当现成的 CLI agent 来用，或者通过扩展 rpi-web、原生桌面端 WorkrPi 获得 GUI 体验；二是把它当作一个零件，装进自己写的程序里，在自己的进程里运行 agent。当然，rpi 生态下也有现成的 MCP、A2A 插件，方便用户在自己的工作流中使用 rpi。
 
 ## 二、生态
@@ -191,6 +195,10 @@ rpi 的插件系统与 Pi 的类似，为 agent 提供现成的增量功能模�
 截至 2026-12-20 03:31 UTC，主仓创建于 2026-08-15，现有 429★、76 fork；公开 release 从 2026-10-25 的 v0.9.0 一路发到 v1.4.0（最新 v1.4.0，12-19 11:44 UTC）；GitHub 上累计 527 个已合并 PR 和 117 个 issue（其中 11 个 issue 仍开放）。
 
 项目不是一个人撑起来的。GitHub 的贡献者接口（2026-12-20 03:31 UTC 查询）返回 24 条记录（其中一个是自动化 bot，共 23 位用户），合计 1523 次提交，维护者 bigfish1913 占 1224 次（80.4%），其余来自社区。按提交数排序，靠前的社区贡献者有 DavidHinton-xcpc（76）、yansigit（64）、zji996（32）、xiaozou-second（29）、robinwlive（18）、giovannirandykusuma（12）、HQZ1111（9）、gqf2008（6）、jnrobin139（5，直接推送未走 PR）等；此外，还有一些只提过一两个 PR 的朋友。
+
+![GitHub contributors 页面](img/gh-contributors.png)
+
+*GitHub 官网主仓 Contributors 页面（2026-12-21 截图；页面默认显示最近 3 个月，贡献数与全文统计口径不同）。*
 
 GitHub issues API 共返回 704 条 issue/PR（117 个 issue + 587 个 PR，2026-12-20 03:31 UTC 抓取）：117 个 issue 中关闭 106 个（90.6%，中位关闭时间 15.8 小时）；587 个 PR 中已合并 527 个（中位合并时间 1.7 小时，其中 482 个在 24 小时内合并）。
 

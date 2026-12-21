@@ -12,6 +12,10 @@ Compared with other agent implementations in the open-source community, rpi has 
 
 - **Rich**: rpi implements its plugin system through an application binary interface (ABI). The official website currently lists 54 packages (including 46 extensions: 36 official and 10 community; plus 4 skills, 2 desktop plugins, and 2 Agent Packages). Both official development and community contributions are active (queried from the official live API `/api/packages` on 2026-12-20; the repository's `catalog/packages.json` is a stricter official prebuilt catalog with 36 entries).
 
+![rpi extension catalog webpage (English)](img/packages-en.png)
+
+*Official extension catalog page (English, captured 2026-12-21; shows 54 published packages).*
+
 - **Reusable**: rpi is first a set of Rust libraries (library-first), and the command-line program is built on top of them. It has two ways to use it: you can type `rpi` in a terminal and use it as a ready-made CLI agent, or get a GUI through the rpi-web extension and the native desktop client WorkrPi; or you can treat it as a component, install it in your own program, and run the agent in your own process. The rpi ecosystem also provides ready-made MCP and A2A plugins for using rpi in your own workflows.
 
 ## 2. Ecosystem
@@ -191,6 +195,10 @@ Since the project was founded, we have actively responded to suggestions and con
 As of 2026-12-20 03:31 UTC, the main repository was created on 2026-08-15 and has 429 stars and 76 forks; public releases have gone from v0.9.0 on 2026-10-25 through v1.4.0 (latest v1.4.0, 12-19 11:44 UTC), with 527 merged PRs and 117 issues on GitHub (11 issues still open).
 
 The project is not sustained by one person. The GitHub contributors API (queried 2026-12-20 03:31 UTC) returns 24 records (one is an automation bot, so 23 users), totaling 1,523 commits; maintainer bigfish1913 accounts for 1,224 commits (80.4%), with the rest from the community. Sorted by commit count, the leading community contributors are DavidHinton-xcpc (76), yansigit (64), zji996 (32), xiaozou-second (29), robinwlive (18), giovannirandykusuma (12), HQZ1111 (9), gqf2008 (6), and jnrobin139 (5, direct pushes without PRs), among others; there are also friends who submitted only one or two PRs.
+
+![GitHub contributors page](img/gh-contributors.png)
+
+*GitHub Contributors page for the main repository (captured 2026-12-21; the page defaults to the last 3 months, so its counts use a different window from the totals in the text).*
 
 The GitHub issues API returned 704 issue/PR records in total (117 issues + 587 PRs, fetched 2026-12-20 03:31 UTC): of the 117 issues, 106 are closed (90.6%, median close time 15.8 hours); of the 587 PRs, 527 are merged (median merge time 1.7 hours, with 482 merged within 24 hours).
 
